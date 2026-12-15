@@ -1,0 +1,333 @@
+<div *ngIf="show_form">
+  <div>
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add/Edit Salary Component
+    </h2>
+  </div>
+
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmit(salaryForm.value)"
+      #salaryForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Pay Grade</label>
+        <div class="w-3/4">
+          <select
+            name="sal_grd_code"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_salary.sal_grd_code"
+            (change)="setCurrencies()"
+            required
+          >
+            <option disabled selected>Pay Grade</option>
+            <option
+              *ngFor="let pay_grade of pay_grades"
+              value="{{ pay_grade.id }}"
+            >
+              {{ pay_grade.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Salary Component*</label>
+        <div class="w-3/4">
+          <input
+            name="salary_component"
+            type="text"
+            placeholder=""
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_salary.salary_component"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Pay Frequency</label>
+        <div class="w-3/4">
+          <select
+            name="payperiod_code"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_salary.payperiod_code"
+            required
+          >
+            <option disabled selected>Pay Frequency</option>
+            <option
+              *ngFor="let pay_frequency of pay_frequencies"
+              value="{{ pay_frequency.payperiod_code }}"
+            >
+              {{ pay_frequency.payperiod_name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Currency*</label>
+        <div class="w-3/4">
+          <select
+            name="currency_id"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_salary.currency_id"
+            (change)="setMinMaxSalaryAmount()"
+            required
+          >
+            <option disabled selected>Currency</option>
+            <option
+              *ngFor="let currency of currencies"
+              value="{{ currency.currency_id }}"
+            >
+              {{ currency.currency_id }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Amount*</label>
+        <div class="w-3/4">
+          <input
+            type="number"
+            placeholder=""
+            name="ebsal_basic_salary"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [ngClass]="{
+              'bg-red-300':
+                currency &&
+                _salary.ebsal_basic_salary >= currency.min_salary &&
+                _salary.ebsal_basic_salary <= currency.max_salary
+            }"
+            [(ngModel)]="_salary.ebsal_basic_salary"
+          />
+
+          <div *ngIf="currency">
+            <label class="text-sm text-red-400"
+              >Min Salary: {{ currency.min_salary }} <br />
+              Max Salary: {{ currency.max_salary }}</label
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Comments</label>
+        <div class="w-3/4">
+          <textarea
+            name="comments"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_salary.comments"
+          ></textarea>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-3/4" for="_direct_deposit"
+          >Add/Show Direct Deposit Details*</label
+        >
+        <div class="w-1/4">
+          <input
+            type="checkbox"
+            id="_direct_deposit"
+            name="_direct_deposit"
+            (click)="showDirectDebit()"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="show_direct_deposit"
+          />
+        </div>
+      </div>
+      <div *ngIf="show_direct_deposit">
+        <div class="flex py-2 w-1/2">
+          <label class="w-1/4">Account Number*</label>
+          <div class="w-3/4">
+            <input
+              name="dd_account"
+              type="text"
+              placeholder=""
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              required
+              [(ngModel)]="_direct_debit.dd_account"
+            />
+          </div>
+        </div>
+        <div class="flex py-2 w-1/2">
+          <label class="w-1/4">Account Type</label>
+          <div class="w-3/4">
+            <select
+              name="dd_acount_type"
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              [(ngModel)]="_direct_debit.dd_account_type"
+              (change)="setAccountType()"
+              required
+            >
+              <option disabled selected>Account Type</option>
+              <option
+                *ngFor="let account_type of account_types"
+                value="{{ account_type }}"
+              >
+                {{ account_type }}
+              </option>
+            </select>
+          </div>
+        </div>
+        <div class="flex py-2 w-1/2" *ngIf="show_account_type_other">
+          <label class="w-1/4">Account Type Other*</label>
+          <div class="w-3/4">
+            <input
+              name="dd_account_type_other"
+              type="text"
+              placeholder=""
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              required
+              [(ngModel)]="_direct_debit.dd_account_type_other"
+            />
+          </div>
+        </div>
+        <div class="flex py-2 w-1/2">
+          <label class="w-1/4">Routing Number*</label>
+          <div class="w-3/4">
+            <input
+              name="dd_routing_num"
+              type="text"
+              placeholder=""
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              required
+              [(ngModel)]="_direct_debit.dd_routing_num"
+            />
+          </div>
+        </div>
+        <div class="flex py-2 w-1/2">
+          <label class="w-1/4">Amount*</label>
+          <div class="w-3/4">
+            <input
+              name="dd_amount"
+              type="text"
+              placeholder=""
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              required
+              [(ngModel)]="_direct_debit.dd_amount"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save</button
+        >&nbsp;&nbsp;<button
+          type="button"
+          (click)="hideForm()"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-gray-600
+            hover:bg-gray-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-gray-500
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="flex justify-between">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Assigned Salary Components
+  </h2>
+  <div class="px-3" *ngIf="!show_form">
+    <a (click)="addSalaryComponent()" class="btn-action"
+      >Add Salary Component</a
+    >
+  </div>
+</div>
+
+<div class="p-4">
+  <table class="w-full overflow-hidden">
+    <tr>
+      <th class="p-4">&nbsp;</th>
+      <th class="text-left">Salary Component</th>
+      <th class="text-left">Pay Frequency</th>
+      <th class="text-left">Currency</th>
+      <th class="text-left">Amount</th>
+      <th class="text-left">Comments</th>
+    </tr>
+    <tr
+      *ngFor="let salary of salaries; let index = index"
+      [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+    >
+      <td class="p-2">
+        <a
+          class="
+            bg-red-400
+            hover:
+            bg-red-500
+            text-white
+            px-1
+            py-1
+            rounded-md
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="deleteSalary(salary)"
+          >&times;</a
+        >
+      </td>
+      <td>
+        <a
+          (click)="editSalaryComponent(salary)"
+          class="
+            text-blue-400
+            hover:text-blue-600
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          >{{ salary.salary_component }}</a
+        >
+      </td>
+      <td>{{ salary.payperiod_code }}</td>
+      <td>{{ salary.currency_id }}</td>
+      <td>{{ salary.ebsal_basic_salary }}</td>
+      <td>
+        {{
+          salary.comments.substring(0, 10) +
+            (salary.comments.length < 10 ? "" : " ...")
+        }}
+      </td>
+      <td></td>
+    </tr>
+  </table>
+</div>

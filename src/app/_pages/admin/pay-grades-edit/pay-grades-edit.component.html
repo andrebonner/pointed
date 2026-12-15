@@ -1,0 +1,227 @@
+<!-- This example requires Tailwind CSS v2.0+ -->
+
+<div class="px-4 py-6 sm:px-0 bg-white border-gray-400 shadow h-full">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Add/Edit Pay Grade
+  </h2>
+
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onPayGradeSubmit(adminPayGradeForm.value)"
+      #adminPayGradeForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Name*</label>
+        <div class="w-3/4">
+          <input
+            name="name"
+            type="text"
+            placeholder="Pay Grade"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="pay_grade.name"
+          />
+        </div>
+      </div>
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div
+  class="px-4 py-6 sm:px-0 bg-white border-gray-400 shadow h-full"
+  *ngIf="show_form"
+>
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Add/Edit Pay Grade Currency
+  </h2>
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onCurrencySubmit(adminPayGradeCurrencyForm.value)"
+      #adminPayGradeCurrencyForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Currency *</label>
+        <div class="w-3/4">
+          <select
+            name="currency"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_pay_grade_currency.currency_id"
+            required
+          >
+            <option disabled selected>Currency</option>
+            <option
+              *ngFor="let currency_type of currency_types"
+              value="{{ currency_type.currency_id }}"
+            >
+              {{ currency_type.currency_name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Min Salary</label>
+        <div class="w-3/4">
+          <input
+            name="min_salary"
+            type="number"
+            placeholder="Min Salary"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_pay_grade_currency.min_salary"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Max Salary</label>
+        <div class="w-3/4">
+          <input
+            name="max_salary"
+            type="number"
+            placeholder="Max Salary"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_pay_grade_currency.max_salary"
+          />
+        </div>
+      </div>
+
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save</button
+        >&nbsp;&nbsp;
+        <button
+          type="button"
+          (click)="hideForm()"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-gray-600
+            hover:bg-gray-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-gray-500
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div
+  class="px-4 py-6 sm:px-0 bg-white border-gray-400 shadow h-full"
+  *ngIf="pay_grade.id"
+>
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Assigned Currencies
+  </h2>
+  <div class="p-4" *ngIf="!show_form">
+    <button
+      type="button"
+      (click)="showForm()"
+      class="
+        group
+        relative
+        flex
+        justify-center
+        py-2
+        px-4
+        border border-transparent
+        text-sm
+        font-medium
+        rounded-md
+        text-white
+        bg-green-600
+        hover:bg-green-700
+        focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500
+      "
+    >
+      Add
+    </button>
+  </div>
+
+  <div class="flex">
+    <table class="w-full overflow-hidden">
+      <tr>
+        <th class="p-4">&nbsp;</th>
+        <th class="text-left">Currency</th>
+        <th class="text-left">Min Salary</th>
+        <th class="text-left">Max Salary</th>
+      </tr>
+      <tr
+        [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+        (click)="editPayGradeCurrency(pay_grade_currency)"
+        *ngFor="let currency of pay_grade?.currencies; let index = index"
+      >
+        <td class="p-4">&nbsp;</td>
+        <td>{{ currency?.currency_type?.currency_name }}</td>
+        <td>
+          {{ currency.min_salary }}
+        </td>
+        <td>
+          {{ currency.max_salary }}
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>

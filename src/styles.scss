@@ -1,0 +1,12 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+/* You can add global styles to this file, and also import other style files */
+
+.big-btn {
+  @apply w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md md:py-4 md:text-lg md:px-10;
+}
+
+.btn-action {
+  @apply mx-2 outline-none focus:outline-none appearance-none border px-2 py-2 rounded uppercase bg-blue-400 text-white hover:bg-blue-300 transition ease-in duration-150 cursor-pointer;
+}

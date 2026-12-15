@@ -1,0 +1,207 @@
+<!-- This example requires Tailwind CSS v2.0+ -->
+
+<div class="px-4 py-6 sm:px-0 bg-white border-gray-400 shadow h-full flex">
+  <div class="w-8/12">
+    <router-outlet></router-outlet>
+    <h3 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add Attachment
+    </h3>
+    <div class="p-4">
+      <form class="mt-8 w-full" #uploadAttachmentForm="ngForm" method="POST">
+        <div class="" [ngClass]="{ hidden: show_form }">
+          <button
+            type="button"
+            (click)="showForm()"
+            class="
+              group
+              relative
+              flex
+              justify-center
+              py-2
+              px-4
+              border border-transparent
+              text-sm
+              font-medium
+              rounded-md
+              text-white
+              bg-green-600
+              hover:bg-green-700
+              focus:outline-none
+              focus:ring-2
+              focus:ring-offset-2
+              focus:ring-green-500
+            "
+          >
+            Add
+          </button>
+        </div>
+        <div class="flex py-2 w-1/2" [ngClass]="{ hidden: !show_form }">
+          <label class="w-1/4">Select File</label>
+          <div class="flex-none w-3/4">
+            <input
+              name="file"
+              type="file"
+              placeholder=""
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              ngModel
+            />
+            <label>Accepts up to 1mb</label>
+          </div>
+        </div>
+        <div class="flex py-2 w-1/2" [ngClass]="{ hidden: !show_form }">
+          <label class="w-1/4">Comment</label>
+          <div class="w-3/4">
+            <textarea
+              name="comment"
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              required
+              ngModel
+            ></textarea>
+          </div>
+        </div>
+        <div class="flex" [ngClass]="{ hidden: !show_form }">
+          <button
+            type="submit"
+            class="
+              group
+              relative
+              flex
+              justify-center
+              py-2
+              px-4
+              border border-transparent
+              text-sm
+              font-medium
+              rounded-md
+              text-white
+              bg-green-600
+              hover:bg-green-700
+              focus:outline-none
+              focus:ring-2
+              focus:ring-offset-2
+              focus:ring-green-500
+            "
+          >
+            Upload
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="w-4/12">
+    <div class="p-4">
+      <div class="mx-auto shadow w-64 h-64 border-2 border-gray-500 relative">
+        <img
+          *ngIf="empPicture.epic_picture"
+          [src]="empPicture.epic_picture"
+          alt="Change Photo"
+          class="w-full h-full absolute"
+        />
+        <input
+          name="emp_picture"
+          id="emp_picture"
+          type="file"
+          placeholder=""
+          class="hidden"
+          accept="image/*"
+          (change)="addPhoto($event)"
+          ngModel
+        />
+        <div
+          class="
+            flex
+            h-full
+            items-center
+            justify-center
+            opacity-0
+            hover:bg-blue-200 hover:opacity-50
+            relative
+          "
+        >
+          <a (click)="changePhoto()" class="font-bold">Click Here</a>
+        </div>
+      </div>
+    </div>
+    <div class="p-4">
+      <div
+        class="
+          mx-auto
+          w-72
+          rounded-md
+          shadow-lg
+          py-1
+          bg-blue-200
+          ring-1 ring-black ring-opacity-5
+        "
+      >
+        <a
+          [routerLink]="base_url"
+          class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          role="menuitem"
+          >Personal Details</a
+        >
+        <a
+          [routerLink]="base_url + '/contact'"
+          class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          role="menuitem"
+          >Contact Details</a
+        >
+
+        <a
+          [routerLink]="base_url + '/emergency-contacts'"
+          class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          role="menuitem"
+          >Emergency Contacts</a
+        >
+        <a
+          [routerLink]="base_url + '/dependents'"
+          class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          role="menuitem"
+          >Dependents</a
+        >
+        <a
+          [routerLink]="base_url + '/immigration'"
+          class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          role="menuitem"
+          >Immigration</a
+        >
+        <a
+          [routerLink]="base_url + '/job'"
+          class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          role="menuitem"
+          >Job</a
+        >
+        <a
+          [routerLink]="base_url + '/salary'"
+          class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          role="menuitem"
+          >Salary</a
+        >
+        <a
+          [routerLink]="base_url + '/tax-exemptions'"
+          class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          role="menuitem"
+          >Tax Exemptions</a
+        >
+        <a
+          [routerLink]="base_url + '/report-to'"
+          class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          role="menuitem"
+          >Reports-to</a
+        >
+        <a
+          [routerLink]="base_url + '/qualifications'"
+          class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          role="menuitem"
+          >Qualifications</a
+        >
+        <a
+          [routerLink]="base_url + '/memberships'"
+          class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          role="menuitem"
+          >Memberships</a
+        >
+      </div>
+    </div>
+  </div>
+</div>

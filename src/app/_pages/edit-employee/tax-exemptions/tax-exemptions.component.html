@@ -1,0 +1,160 @@
+<h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+  Tax Exemptions
+</h2>
+<div class="p-4">
+  <form
+    class="mt-8 w-full"
+    (ngSubmit)="onSubmit(taxExemptionsForm.value)"
+    #taxExemptionsForm="ngForm"
+    method="POST"
+  >
+    <div class="flex py-2 w-1/2">
+      <h3 class="text-2xl font-bold">Federal Income Tax</h3>
+    </div>
+    <div class="flex py-2 w-1/2">
+      <label class="w-1/4">Status</label>
+      <div class="w-3/4">
+        <select
+          name="tax_federal_status"
+          class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+          [(ngModel)]="_tax_exemption.tax_federal_status"
+          required
+        >
+          <option disabled selected>Status</option>
+          <option *ngFor="let status of statuses" value="{{ status.code }}">
+            {{ status.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="flex py-2 w-1/2">
+      <label class="w-1/4">Exemptions</label>
+      <div class="w-3/4">
+        <input
+          name="tax_federal_exceptions"
+          type="text"
+          placeholder="Exceptions"
+          class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+          required
+          [(ngModel)]="_tax_exemption.tax_federal_exceptions"
+        />
+      </div>
+    </div>
+    <div class="flex py-2 w-1/2">
+      <h3 class="text-2xl font-bold">Income Tax</h3>
+    </div>
+    <div class="flex py-2 w-1/2">
+      <label class="w-1/4">State</label>
+      <div class="w-3/4">
+        <select
+          name="tax_state"
+          class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+          [(ngModel)]="_tax_exemption.tax_state"
+          required
+        >
+          <option disabled selected>State</option>
+          <option
+            *ngFor="let state of states"
+            value="{{ state.province_code }}"
+          >
+            {{ state.province_name }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="flex py-2 w-1/2">
+      <label class="w-1/4">Status</label>
+      <div class="w-3/4">
+        <select
+          name="tax_state_status"
+          class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+          [(ngModel)]="_tax_exemption.tax_state_status"
+          required
+        >
+          <option disabled selected>Status</option>
+          <option *ngFor="let status of statuses" value="{{ status.code }}">
+            {{ status.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="flex py-2 w-1/2">
+      <label class="w-1/4">Exemptions</label>
+      <div class="w-3/4">
+        <input
+          type="text"
+          placeholder=""
+          name="tax_state_exceptions"
+          class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+          [(ngModel)]="_tax_exemption.tax_state_exceptions"
+          required
+        />
+      </div>
+    </div>
+    <div class="flex py-2 w-1/2">
+      <label class="w-1/4">Unemployment State</label>
+      <div class="w-3/4">
+        <select
+          name="tax_unemp_state"
+          class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+          [(ngModel)]="_tax_exemption.tax_unemp_state"
+          required
+        >
+          <option disabled selected>Unemployment State</option>
+          <option
+            *ngFor="let unemployment_state of unemployment_states"
+            value="{{ unemployment_state.province_code }}"
+          >
+            {{ unemployment_state.province_name }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="flex py-2 w-1/2">
+      <label class="w-1/4">Work State</label>
+      <div class="w-3/4">
+        <select
+          name="tax_work_state"
+          class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+          [(ngModel)]="_tax_exemption.tax_work_state"
+          required
+        >
+          <option disabled selected>Work State</option>
+          <option
+            *ngFor="let work_state of work_states"
+            value="{{ work_state.province_code }}"
+          >
+            {{ work_state.province_name }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex">
+      <button
+        type="submit"
+        class="
+          group
+          relative
+          flex
+          justify-center
+          py-2
+          px-4
+          border border-transparent
+          text-sm
+          font-medium
+          rounded-md
+          text-white
+          bg-green-600
+          hover:bg-green-700
+          focus:outline-none
+          focus:ring-2
+          focus:ring-offset-2
+          focus:ring-green-500
+        "
+      >
+        Save
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,377 @@
+<div *ngIf="show_form == 'supervisor'">
+  <div>
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add/Edit Supervisor
+    </h2>
+  </div>
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmit(supervisorForm)"
+      #supervisorForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Name*</label>
+        <div class="w-3/4">
+          <input
+            name="name"
+            type="text"
+            placeholder="Type a hint.."
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            #search
+            (keyup)="searchEmployee(search.value)"
+            [readonly]="_supervisor.id"
+            [ngModel]="_supervisor.erep_sup_emp_name"
+          />
+          <dl
+            *ngIf="empResults"
+            class="absolute mt-0 py-2 w-48 bg-white rounded-md shadow-xl z-20"
+          >
+            <dt
+              *ngFor="let emp of empResults"
+              class="
+                block
+                px-4
+                py-2
+                text-sm
+                capitalize
+                text-gray-700
+                hover:bg-blue-500 hover:text-white
+              "
+              (click)="selectEmployee(emp)"
+            >
+              {{ emp.emp_full_name }}
+            </dt>
+          </dl>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Reporting Method*</label>
+        <div class="w-3/4">
+          <select
+            name="reporting_method"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_supervisor.erep_reporting_mode"
+            required
+          >
+            <option disabled selected>Reporting Method</option>
+            <option
+              *ngFor="let reporting_method of reporting_methods"
+              value="{{ reporting_method.reporting_method_id }}"
+            >
+              {{ reporting_method.reporting_method_name }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex" *ngIf="_supervisor.erep_reporting_mode == 3">
+        <label class="1/4">Other Reporting Method</label>
+        <div class="w-3/4">
+          <input
+            name="reporting_method_other"
+            type="text"
+            placeholder=""
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_supervisor.erep_reporting_other"
+          />
+        </div>
+      </div>
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save</button
+        >&nbsp;&nbsp;<button
+          type="button"
+          (click)="hideForm()"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-gray-600
+            hover:bg-gray-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-gray-500
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div *ngIf="show_form == 'subordinate'">
+  <div>
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add/Edit Subordinate
+    </h2>
+  </div>
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmit(subordinateForm.value)"
+      #subordinateForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Name*</label>
+        <div class="w-3/4">
+          <input
+            name="name"
+            type="text"
+            placeholder="Type a hint.."
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            #search
+            (keyup)="searchEmployee(search.value)"
+            [readonly]="_subordinate.id"
+            [ngModel]="_subordinate.erep_sub_emp_name"
+          />
+          <dl
+            *ngIf="empResults"
+            class="absolute mt-0 py-2 w-48 bg-white rounded-md shadow-xl z-20"
+          >
+            <dt
+              *ngFor="let emp of empResults"
+              class="
+                block
+                px-4
+                py-2
+                text-sm
+                capitalize
+                text-gray-700
+                hover:bg-blue-500 hover:text-white
+              "
+              (click)="selectEmployee(emp)"
+            >
+              {{ emp.emp_full_name }}
+            </dt>
+          </dl>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Reporting Method*</label>
+        <div class="w-3/4">
+          <select
+            name="reporting_method"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_subordinate.erep_reporting_mode"
+            required
+          >
+            <option disabled selected>Reporting Method</option>
+            <option
+              *ngFor="let reporting_method of reporting_methods"
+              value="{{ reporting_method.reporting_method_id }}"
+            >
+              {{ reporting_method.reporting_method_name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex" *ngIf="_subordinate.erep_reporting_mode == 3">
+        <label class="1/4">Other Reporting Method</label>
+        <div class="w-3/4">
+          <input
+            name="reporting_method_other"
+            type="text"
+            placeholder=""
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_subordinate.erep_reporting_other"
+          />
+        </div>
+      </div>
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save</button
+        >&nbsp;&nbsp;<button
+          type="button"
+          (click)="hideForm()"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-gray-600
+            hover:bg-gray-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-gray-500
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="flex justify-between">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Assigned Supervisors
+  </h2>
+  <div class="px-3" *ngIf="show_form != 'supervisor'">
+    <a (click)="addSupervisor()" class="btn-action">Add Supervisor</a>
+  </div>
+</div>
+<div class="p-4">
+  <table class="w-full overflow-hidden">
+    <tr>
+      <th class="p-4">&nbsp;</th>
+      <th class="text-left">Name</th>
+      <th class="text-left">Reporting Method</th>
+    </tr>
+    <tr
+      *ngFor="let supervisor of supervisors; let index = index"
+      [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+    >
+      <td class="p-2">
+        <a
+          class="
+            bg-red-400
+            hover:
+            bg-red-500
+            text-white
+            px-1
+            py-1
+            rounded-md
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="deleteSupervisor(supervisor)"
+          >&times;</a
+        >
+      </td>
+      <td>
+        <a
+          (click)="editSupervisor(supervisor)"
+          class="
+            text-blue-400
+            hover:text-blue-600
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          >{{ supervisor.erep_sup_emp_name }}</a
+        >
+      </td>
+      <td>{{ supervisor.reporting_mode?.reporting_method_name }}</td>
+    </tr>
+  </table>
+</div>
+<div class="flex justify-between">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Assigned Subordinates
+  </h2>
+  <div class="px-3" *ngIf="show_form != 'subordinate'">
+    <a (click)="addSubordinate()" class="btn-action">Add Subordinate</a>
+  </div>
+</div>
+<div class="p-4">
+  <table class="w-full overflow-hidden">
+    <tr>
+      <th class="p-4">&nbsp;</th>
+      <th class="text-left">Name</th>
+      <th class="text-left">Reporting Method</th>
+    </tr>
+    <tr
+      *ngFor="let subordinate of subordinates; let index = index"
+      [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+    >
+      <td class="p-2">
+        <a
+          class="
+            bg-red-400
+            hover:
+            bg-red-500
+            text-white
+            px-1
+            py-1
+            rounded-md
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="deleteSubordinate(subordinate)"
+          >&times;</a
+        >
+      </td>
+      <td>
+        <a
+          (click)="editSubordinate(subordinate)"
+          class="
+            text-blue-400
+            hover:text-blue-600
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          >{{ subordinate.erep_sub_emp_name }}</a
+        >
+      </td>
+      <td>{{ subordinate.reporting_mode?.reporting_method_name }}</td>
+    </tr>
+  </table>
+</div>

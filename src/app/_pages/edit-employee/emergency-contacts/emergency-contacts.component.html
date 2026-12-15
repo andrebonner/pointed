@@ -1,0 +1,192 @@
+<div *ngIf="show_form">
+  <div>
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add/Edit Emergency Contact
+    </h2>
+  </div>
+
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmit(emergencyContactForm.value)"
+      #emergencyContactForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Name*</label>
+        <div class="w-3/4">
+          <input
+            name="name"
+            type="text"
+            placeholder="Name"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_emergency_contact.eec_name"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Relationship*</label>
+        <div class="w-3/4">
+          <input
+            name="relation"
+            type="text"
+            placeholder="Relation"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_emergency_contact.eec_relationship"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Home Telephone</label>
+        <div class="w-3/4">
+          <input
+            type="tel"
+            placeholder="(xxx) xxx-xxxx"
+            name="emp_hm_phone"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_emergency_contact.eec_home_no"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Mobile</label>
+        <div class="w-3/4">
+          <input
+            type="tel"
+            placeholder="(xxx) xxx-xxxx"
+            name="emp_mobile"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_emergency_contact.eec_mobile_no"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Work Telephone</label>
+        <div class="w-3/4">
+          <input
+            type="tel"
+            placeholder="(xxx) xxx-xxxx"
+            name="emp_work_telephone"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_emergency_contact.eec_office_no"
+          />
+        </div>
+      </div>
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save</button
+        >&nbsp;&nbsp;<button
+          type="button"
+          (click)="hideForm()"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-gray-600
+            hover:bg-gray-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-gray-500
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="flex justify-between">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Assigned Emergency Contacts
+  </h2>
+  <div class="px-3" *ngIf="!show_form">
+    <a (click)="addEmergencyContact()" class="btn-action"
+      >Add Emergency Contact</a
+    >
+  </div>
+</div>
+
+<div class="p-4">
+  <table class="w-full overflow-hidden">
+    <tr>
+      <th class="p-4">&nbsp;</th>
+      <th class="text-left">Name</th>
+      <th class="text-left">Relationship</th>
+      <th class="text-left">Home Telephone</th>
+      <th class="text-left">Mobile</th>
+      <th class="text-left">Work Telephone</th>
+    </tr>
+    <tr
+      *ngFor="let emergency_contact of emergency_contacts; let index = index"
+      [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+    >
+      <td class="p-2">
+        <a
+          class="
+            bg-red-400
+            hover:
+            bg-red-500
+            text-white
+            px-1
+            py-1
+            rounded-md
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="deleteEmergencyContact(emergency_contact)"
+          >&times;</a
+        >
+      </td>
+      <td>
+        <a
+          class="
+            text-blue-400
+            hover:text-blue-600
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="editEmergencyContact(emergency_contact)"
+          >{{ emergency_contact.eec_name }}</a
+        >
+      </td>
+      <td>{{ emergency_contact.eec_relationship }}</td>
+      <td>{{ emergency_contact.eec_home_no }}</td>
+      <td>{{ emergency_contact.eec_mobile_no }}</td>
+      <td>{{ emergency_contact.eec_office_no }}</td>
+    </tr>
+  </table>
+</div>

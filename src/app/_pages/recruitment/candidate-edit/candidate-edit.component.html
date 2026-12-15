@@ -1,0 +1,353 @@
+<!-- This example requires Tailwind CSS v2.0+ -->
+
+<div class="px-4 py-6 sm:px-0 bg-white border-gray-400 shadow h-full flex">
+  <div class="w-8/12">
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add/Edit Candidate
+    </h2>
+    <div class="p-4">
+      <form
+        class="mt-8 w-full"
+        (ngSubmit)="onSubmit(addCandidateForm)"
+        #addCandidateForm="ngForm"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <div class="flex py-2 items-center w-1/2">
+          <label class="w-1/4">Full Name*</label>
+          <div class="flex w-3/4">
+            <div class="mr-2">
+              <label class="block text-gray-400"
+                >First Name<span class="text-red-500">*</span></label
+              ><input
+                name="first_name"
+                type="text"
+                placeholder="First Name"
+                class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+                required
+                [(ngModel)]="candidate.first_name"
+                [ngClass]="{
+                  'bg-red-200':
+                    !addCandidateForm.controls.first_name?.valid &&
+                    (addCandidateForm.controls.first_name?.dirty ||
+                      addCandidateForm.controls.first_name?.touched)
+                }"
+              />
+            </div>
+            <div class="mx-2">
+              <label class="block text-gray-400">Middle Name</label
+              ><input
+                name="middle_name"
+                type="text"
+                placeholder="Middle Name"
+                class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+                [(ngModel)]="candidate.middle_name"
+              />
+            </div>
+            <div class="mx-2">
+              <label class="block text-gray-400"
+                >Last Name<span class="text-red-500">*</span></label
+              ><input
+                name="last_name"
+                type="text"
+                placeholder="Last Name"
+                class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+                required
+                [(ngModel)]="candidate.last_name"
+                [ngClass]="{
+                  'bg-red-200':
+                    !addCandidateForm.controls.last_name?.valid &&
+                    (addCandidateForm.controls.last_name?.dirty ||
+                      addCandidateForm.controls.last_name?.touched)
+                }"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="flex py-2 w-1/2">
+          <label class="w-1/4">Email*</label>
+          <div class="w-3/4">
+            <input
+              name="email"
+              type="email"
+              placeholder="Email"
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              required
+              [(ngModel)]="candidate.email"
+            />
+          </div>
+        </div>
+        <div class="flex py-2 w-1/2">
+          <label class="w-1/4">Contact No</label>
+          <div class="w-3/4">
+            <input
+              name="contact_number"
+              type="tel"
+              placeholder="Contact No"
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              [(ngModel)]="candidate.contact_number"
+            />
+          </div>
+        </div>
+        <div class="flex py-2 border-t border-black">
+          <div class="flex items-center w-1/2">
+            <label class="w-1/4">Job Vacancy</label>
+            <div class="w-3/4">
+              <select
+                name="vacancy_id"
+                class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+                required
+                [(ngModel)]="candidate_vacancy.vacancy_id"
+                [ngClass]="{
+                  'bg-red-200':
+                    !addCandidateForm.controls.vacancy_id?.valid &&
+                    (addCandidateForm.controls.vacancy_id?.dirty ||
+                      addCandidateForm.controls.vacancy_id?.touched)
+                }"
+              >
+                <option disabled selected>Job Vacancy</option>
+                <option [value]="vacancy.id" *ngFor="let vacancy of vacancies">
+                  {{ vacancy.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div
+          class="flex py-2 w-1/2"
+          *ngIf="candidate.id && candidate.candidate_vacancy"
+        >
+          <label class="w-1/4">&nbsp;</label>
+          <div class="w-3/4">
+            <select
+              name="action"
+              class="
+                rounded-md
+                bg-gray-300
+                border-gray-400
+                focus:bg-white
+                text-sm
+              "
+              required
+              [(ngModel)]="action"
+              [ngClass]="{
+                'bg-red-200':
+                  !addCandidateForm.controls.action?.valid &&
+                  (addCandidateForm.controls.action?.dirty ||
+                    addCandidateForm.controls.action?.touched)
+              }"
+            >
+              <option disabled selected>Action</option>
+              <option
+                [value]="action_id"
+                *ngFor="
+                  let action_type of [
+                    'Shortlisted',
+                    'Schedule Interview',
+                    'Reject'
+                  ]
+                "
+              >
+                {{ action_type }}
+              </option></select
+            ><label class="text-sm">Status: {{ action }}</label>
+          </div>
+        </div>
+        <div class="flex py-2 w-1/2">
+          <label class="w-1/4">Resume</label>
+          <div class="w-3/4">
+            <div class="" *ngIf="!candidate.cv_file_id">
+              <input
+                name="cv_file"
+                type="file"
+                placeholder=""
+                class="rounded-md bg-gray-300 border-gray-400"
+                accept="image/*,.doc, .docx,.ppt, .pptx,.txt,.pdf"
+                (change)="addResume($event)"
+                ngModel
+              /><br />
+              <label>Accepts up to 1mb</label>
+            </div>
+            <div class="" *ngIf="candidate.id && candidate.cv_file_id">
+              <a
+                target="_blank"
+                [href]="candidate.candidate_attachment?.file_url"
+                class="text-blue-400 hover:underline hover:text-blue-300"
+                >{{ candidate.candidate_attachment?.file_name }}</a
+              >
+              <br />
+              <div class="flex">
+                <div class="mr-3">
+                  <input
+                    name="check_current"
+                    type="radio"
+                    class="rounded-md bg-gray-300 border-gray-400"
+                    value="1"
+                    [(ngModel)]="check_current"
+                    (change)="doCheckCurrent(1)"
+                  />
+                  <label>Keep Current</label>
+                </div>
+                <div class="mr-3">
+                  <input
+                    name="check_current"
+                    type="radio"
+                    class="rounded-md bg-gray-300 border-gray-400"
+                    value="2"
+                    [(ngModel)]="check_current"
+                    (change)="doCheckCurrent(2)"
+                  />
+                  <label>Delete Current</label>
+                </div>
+                <div class="mr-3">
+                  <input
+                    name="check_current"
+                    type="radio"
+                    class="rounded-md bg-gray-300 border-gray-400"
+                    value="3"
+                    [(ngModel)]="check_current"
+                    (change)="doCheckCurrent(3)"
+                  />
+                  <label>Replace Current</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex py-2 w-1/2">
+          <label class="w-1/4">Keywords</label>
+          <div class="w-3/4">
+            <input
+              name="keywords"
+              type="text"
+              placeholder="Enter comma separated words..."
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              [(ngModel)]="candidate.keywords"
+              [ngClass]="{
+                'bg-red-200':
+                  !addCandidateForm.controls.keywords?.valid &&
+                  (addCandidateForm.controls.keywords?.dirty ||
+                    addCandidateForm.controls.keywords?.touched)
+              }"
+            />
+          </div>
+        </div>
+        <div class="flex py-2 w-1/2">
+          <label class="w-1/4">Comment</label>
+          <div class="w-3/4">
+            <textarea
+              name="comment"
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              [(ngModel)]="candidate.comment"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="flex py-2 w-1/2">
+          <label class="w-1/4">Date of Application</label>
+          <div class="w-3/4">
+            <input
+              id="date_of_application"
+              name="date_of_application"
+              type="date"
+              placeholder="Date of Application"
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              [ngModel]="candidate.date_of_application | date: 'yyyy-MM-dd'"
+              (ngModelChange)="candidate.date_of_application = $event"
+              [ngClass]="{
+                'bg-red-200':
+                  !addCandidateForm.controls.date_of_application?.valid &&
+                  (addCandidateForm.controls.date_of_application?.dirty ||
+                    addCandidateForm.controls.date_of_application?.touched)
+              }"
+            />
+          </div>
+        </div>
+        <div class="flex py-4 w-1/2">
+          <label class="w-1/4 text-blue-600" for="consent_to_keep_data"
+            >Conset to keep data</label
+          >
+          <div class="w-3/4">
+            <input
+              id="consent_to_keep_data"
+              name="consent_to_keep_data"
+              type="checkbox"
+              placeholder=""
+              class="rounded-md"
+              [(ngModel)]="candidate.consent_to_keep_data"
+            />
+          </div>
+        </div>
+
+        <div class="flex">
+          <button
+            type="submit"
+            class="
+              group
+              relative
+              flex
+              justify-center
+              py-2
+              px-4
+              border border-transparent
+              text-sm
+              font-medium
+              rounded-md
+              text-white
+              bg-green-600
+              hover:bg-green-700
+              focus:outline-none
+              focus:ring-2
+              focus:ring-offset-2
+              focus:ring-green-500
+            "
+          >
+            Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="w-4/12"></div>
+</div>
+
+<div
+  class="px-4 py-6 sm:px-0 bg-white border-gray-400 shadow h-full"
+  *ngIf="candidate.id"
+>
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Candidate's History
+  </h2>
+
+  <div class="flex">
+    <table class="w-full overflow-hidden">
+      <tr>
+        <th class="p-4">&nbsp;</th>
+        <th class="text-left">Performed Date</th>
+        <th class="text-left">Description</th>
+        <th class="text-left">Details</th>
+      </tr>
+      <tr
+        [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+        *ngFor="
+          let candidate_history of candidate.candidate_histories;
+          let index = index
+        "
+      >
+        <td class="p-4">&nbsp;</td>
+        <td>{{ candidate_history.performed_date | date: "yyyy-MM-dd" }}</td>
+        <td>
+          {{ candidate_history.description }}
+        </td>
+        <td>
+          <a
+            class=""
+            [routerLink]="'/candidate-histories/edit/' + candidate_history.id"
+            *ngIf="candidate_history.action > 1"
+            >View</a
+          >
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>

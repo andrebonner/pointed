@@ -1,0 +1,218 @@
+<div *ngIf="show_form">
+  <div>
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add/Edit Membership
+    </h2>
+  </div>
+
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmit(membershipForm.value)"
+      #membershipForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Membership*</label>
+        <div class="w-3/4">
+          <select
+            name="membership"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_membership.membership_code"
+            required
+          >
+            <option disabled selected>Membership</option>
+            <option
+              *ngFor="let membership_type of membership_types"
+              value="{{ membership_type.id }}"
+            >
+              {{ membership_type.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Subscription Paid By*</label>
+        <div class="w-3/4">
+          <select
+            name="paid_by"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_membership.ememb_subscript_ownership"
+            required
+          >
+            <option disabled selected>Paid By</option>
+            <option *ngFor="let paid_by of paid_bys" value="{{ paid_by.name }}">
+              {{ paid_by.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Subscription Amount</label>
+        <div class="w-3/4">
+          <input
+            type="number"
+            name="sub_amount"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_membership.ememb_subscript_amount"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Currency</label>
+        <div class="w-3/4">
+          <select
+            name="currency"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_membership.ememb_subs_currency"
+            required
+          >
+            <option disabled selected>Currency</option>
+            <option
+              *ngFor="let currency of currencies"
+              value="{{ currency.currency_id }}"
+            >
+              {{ currency.currency_name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Sub. Commence Date</label>
+        <div class="w-3/4">
+          <input
+            type="date"
+            name="sub_comm_date"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_membership.ememb_commence_date"
+          />
+        </div>
+      </div>
+
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Sub. Renewal Date</label>
+        <div class="w-3/4">
+          <input
+            type="date"
+            name="sub_renewal_date"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_membership.ememb_renewal_date"
+          />
+        </div>
+      </div>
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save</button
+        >&nbsp;&nbsp;<button
+          type="button"
+          (click)="hideForm()"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-gray-600
+            hover:bg-gray-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-gray-500
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="flex justify-between">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Assigned Memberships
+  </h2>
+  <div class="px-3" *ngIf="!show_form">
+    <a (click)="addMembership()" class="btn-action">Add Membership</a>
+  </div>
+</div>
+
+<div class="p-4">
+  <table class="w-full overflow-hidden">
+    <tr>
+      <th class="p-4">&nbsp;</th>
+      <th class="text-left">Membership</th>
+      <th class="text-left">Subscription Paid By</th>
+      <th class="text-left">Amount</th>
+      <th class="text-left">Currency</th>
+      <th class="text-left">Commence <br />Date</th>
+      <th class="text-left">Renewal <br />Date</th>
+    </tr>
+    <tr
+      *ngFor="let membership of memberships; let index = index"
+      [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+    >
+      <td class="p-2">
+        <a
+          class="
+            bg-red-400
+            hover:
+            bg-red-500
+            text-white
+            px-1
+            py-1
+            rounded-md
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="deleteMembership(membership)"
+          >&times;</a
+        >
+      </td>
+      <td>
+        <a
+          (click)="editMembership(membership)"
+          class="
+            text-blue-400
+            hover:text-blue-600
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          >{{ membership.membership.name }}</a
+        >
+      </td>
+      <td>{{ membership.ememb_subscript_ownership }}</td>
+      <td>{{ membership.ememb_subscript_amount }}</td>
+      <td>{{ membership.ememb_subs_currency }}</td>
+      <td>{{ membership.ememb_commence_date }}</td>
+      <td>{{ membership.ememb_renewal_date }}</td>
+    </tr>
+  </table>
+</div>

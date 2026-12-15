@@ -1,0 +1,64 @@
+<div class="grid grid-cols-4 gap-4" [ngClass]="{ hidden: !show }">
+  <div
+    class="bg-white border rounded shadow m-4 p-4 transform hover:scale-110 hover:bg-gray-200"
+    *ngFor="let employee of employees"
+  >
+    <div class="mx-auto">
+      <div class="flex justify-center">
+        <img
+          [src]="employee.emp_picture?.epic_picture"
+          alt="employee"
+          class="h-32 w-32 mx-4 my-2 rounded-full shadow"
+        />
+      </div>
+      <div class="flex justify-center py-1">
+        <h6
+          class="text-gray-600 text-3xl font-bold text-center hover:text-gray-700"
+        >
+          <a [routerLink]="'/employees/edit/' + employee?.emp_number">
+            {{ employee?.emp_full_name }}</a
+          >
+        </h6>
+      </div>
+      <div class="flex justify-center items-center py-1">
+        <span class="text-1xl font-semibold">{{
+          employee.job_title?.job_title
+        }}</span>
+      </div>
+      <!-- <div class="flex justify-center">
+        <span class="text-red-400">In Progress</span>
+      </div> -->
+      <div class="flex justify-center">
+        <!-- <a
+          routerLink="/status"
+          class="text-blue-400 hover:underline hover:text-blue-300 block"
+        > -->
+        <!-- Heroicon name: solid/arrow-right-->
+        <!-- <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-6"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
+              clip-rule="evenodd"
+            /></svg
+        > -->
+        <!-- </a> -->
+      </div>
+      <div class="flex justify-center py-2">
+        <span class="text-center">{{ employee?.emp_work_email }}</span>
+      </div>
+      <div class="flex justify-center py-2">
+        <a
+          *ngIf="!employee?.emp_termination"
+          (click)="terminateEmployee(employee.emp_number)"
+          class="text-red-600 hover:text-white border border-red-700 hover:bg-red-600 px-3 py-1 transition ease-in duration-150 cursor-pointer"
+          >Terminate</a
+        >
+      </div>
+    </div>
+  </div>
+</div>

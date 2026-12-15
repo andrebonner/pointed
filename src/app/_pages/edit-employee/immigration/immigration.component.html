@@ -1,0 +1,245 @@
+<div *ngIf="show_form">
+  <div>
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add/Edit Immigration
+    </h2>
+  </div>
+
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmit(immigrationForm.value)"
+      #immigrationForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Document*</label>
+        <div class="flex w-3/4">
+          <div class="mr-3">
+            <input
+              name="ep_passport_type_flg"
+              type="radio"
+              placeholder=""
+              class="rounded-md bg-gray-300 border-gray-400"
+              required
+              value="0"
+              [(ngModel)]="_immigration.ep_passport_type_flg"
+            />
+            <label>Passport</label>
+          </div>
+          <div class="ml-3">
+            <input
+              name="ep_passport_type_flg"
+              type="radio"
+              placeholder=""
+              class="rounded-md bg-gray-300 border-gray-400"
+              required
+              value="1"
+              [(ngModel)]="_immigration.ep_passport_type_flg"
+            />
+            <label>Visa</label>
+          </div>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Number*</label>
+        <div class="w-3/4">
+          <input
+            name="number"
+            type="text"
+            placeholder="Number"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_immigration.ep_passport_num"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Issued Date</label>
+        <div class="w-3/4">
+          <input
+            type="date"
+            name="ep_passport_issued_date"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_immigration.ep_passport_issued_date"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Expiry Date</label>
+        <div class="w-3/4">
+          <input
+            type="date"
+            name="ep_passport_expire_date"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_immigration.ep_passport_expire_date"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Eligible Status</label>
+        <div class="w-3/4">
+          <input
+            type="text"
+            placeholder=""
+            name="ep_i9_status"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_immigration.ep_i9_status"
+          />
+        </div>
+      </div>
+
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Issued By</label>
+        <div class="w-3/4">
+          <select
+            name="country"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_immigration.cou_code"
+            required
+          >
+            <option disabled selected>Country</option>
+            <option
+              *ngFor="let country of countries"
+              value="{{ country.cou_code }}"
+            >
+              {{ country.cou_name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Eligible Review Date</label>
+        <div class="w-3/4">
+          <input
+            type="date"
+            name="ep_i9_review_date"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_immigration.ep_i9_review_date"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Comments</label>
+        <div class="w-3/4">
+          <textarea
+            name="comments"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_immigration.ep_comments"
+          ></textarea>
+        </div>
+      </div>
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save</button
+        >&nbsp;&nbsp;<button
+          type="button"
+          (click)="hideForm()"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-gray-600
+            hover:bg-gray-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-gray-500
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="flex justify-between">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Assigned Immigrations
+  </h2>
+  <div class="px-3" *ngIf="!show_form">
+    <a (click)="addImmigration()" class="btn-action">Add Immigration</a>
+  </div>
+</div>
+
+<div class="p-4">
+  <table class="w-full overflow-hidden">
+    <tr>
+      <th class="p-4">&nbsp;</th>
+      <th class="text-left">Document</th>
+      <th class="text-left">Number</th>
+      <th class="text-left">Issued By</th>
+      <th class="text-left">Issued Date</th>
+      <th class="text-left">Expiry Date</th>
+    </tr>
+    <tr
+      *ngFor="let immigration of immigrations; let index = index"
+      [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+    >
+      <td class="p-2">
+        <a
+          class="
+            bg-red-400
+            hover:
+            bg-red-500
+            text-white
+            px-1
+            py-1
+            rounded-md
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="deleteImmigration(immigration)"
+          >&times;</a
+        >
+      </td>
+      <td>
+        <a
+          class="
+            text-blue-400
+            hover:text-blue-600
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="editImmigration(immigration)"
+          >{{ immigration.ep_passport_type }}</a
+        >
+      </td>
+      <td>{{ immigration.ep_passport_num }}</td>
+      <td>{{ immigration.country?.cou_name }}</td>
+      <td>{{ immigration.ep_passport_issued_date }}</td>
+      <td>{{ immigration.ep_passport_expire_date }}</td>
+    </tr>
+  </table>
+</div>

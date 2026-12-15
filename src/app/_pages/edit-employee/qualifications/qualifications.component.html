@@ -1,0 +1,946 @@
+<div *ngIf="show_form == 'work_experience'">
+  <div>
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add/Edit Work Experience
+    </h2>
+  </div>
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmitWorkExperience(workExperienceForm.value)"
+      #workExperienceForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Company*</label>
+        <div class="w-3/4">
+          <input
+            name="eexp_employer"
+            type="text"
+            placeholder="Company"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_work_experience.eexp_employer"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Job Title*</label>
+        <div class="w-3/4">
+          <input
+            name="eexp_jobtit"
+            type="text"
+            placeholder="Job Title"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_work_experience.eexp_jobtit"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">From</label>
+        <div class="w-3/4">
+          <input
+            name="eexp_from_date"
+            type="date"
+            placeholder=""
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [ngModel]="_work_experience.eexp_from_date | date: 'yyyy-MM-dd'"
+            (ngModelChange)="_work_experience.eexp_from_date = $event"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">To</label>
+        <div class="w-3/4">
+          <input
+            name="eexp_to_date"
+            type="date"
+            placeholder=""
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [ngModel]="_work_experience.eexp_to_date | date: 'yyyy-MM-dd'"
+            (ngModelChange)="_work_experience.eexp_to_date = $event"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Comment</label>
+        <div class="w-3/4">
+          <textarea
+            name="comments"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_work_experience.eexp_comments"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save</button
+        >&nbsp;&nbsp;<button
+          type="button"
+          (click)="hideForm()"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-gray-600
+            hover:bg-gray-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-gray-500
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div *ngIf="show_form == 'education'">
+  <div>
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add/Edit Education
+    </h2>
+  </div>
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmitEducation(educationForm.value)"
+      #educationForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Level*</label>
+        <div class="w-3/4">
+          <select
+            name="level"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_education.education_id"
+            required
+          >
+            <option disabled selected>Level</option>
+            <option *ngFor="let level of levels" value="{{ level.id }}">
+              {{ level.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Institute*</label>
+        <div class="w-3/4">
+          <input
+            name="institute"
+            type="text"
+            placeholder="Institute"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_education.institute"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Major/Specialization*</label>
+        <div class="w-3/4">
+          <input
+            name="major"
+            type="text"
+            placeholder="Major"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_education.major"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Year</label>
+        <div class="w-3/4">
+          <input
+            name="year"
+            type="text"
+            placeholder="Year"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_education.year"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">GPA/Score</label>
+        <div class="w-3/4">
+          <input
+            name="score"
+            type="text"
+            placeholder="GPA"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_education.score"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Start Date</label>
+        <div class="w-3/4">
+          <input
+            name="start_date"
+            type="date"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [ngModel]="_education.start_date | date: 'yyyy-MM-dd'"
+            (ngModelChange)="_education.start_date = $event"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">End Date</label>
+        <div class="w-3/4">
+          <input
+            name="end_date"
+            type="date"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [ngModel]="_education.end_date | date: 'yyyy-MM-dd'"
+            (ngModelChange)="_education.end_date = $event"
+          />
+        </div>
+      </div>
+
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save</button
+        >&nbsp;&nbsp;<button
+          type="button"
+          (click)="hideForm()"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-gray-600
+            hover:bg-gray-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-gray-500
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div *ngIf="show_form == 'skill'">
+  <div>
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add/Edit Skill
+    </h2>
+  </div>
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmitSkill(skillForm.value)"
+      #skillForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Skill*</label>
+        <div class="w-3/4">
+          <select
+            name="skill"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_skill.skill_id"
+            required
+          >
+            <option disabled selected>Skill</option>
+            <option *ngFor="let l_skill of l_skills" value="{{ l_skill.id }}">
+              {{ l_skill.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Year of Experience</label>
+        <div class="w-3/4">
+          <input
+            name="years_of_exp"
+            type="number"
+            placeholder="Years of Experience"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_skill.years_of_exp"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Comments</label>
+        <div class="w-3/4">
+          <textarea
+            name="comments"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_skill.comments"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save</button
+        >&nbsp;&nbsp;<button
+          type="button"
+          (click)="hideForm()"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-gray-600
+            hover:bg-gray-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-gray-500
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div *ngIf="show_form == 'language'">
+  <div>
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add/Edit Language
+    </h2>
+  </div>
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmitLanguage(languageForm.value)"
+      #languageForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Language*</label>
+        <div class="w-3/4">
+          <select
+            name="language"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_language.lang_id"
+            required
+          >
+            <option disabled selected>Language</option>
+            <option
+              *ngFor="let language of l_languages"
+              value="{{ language.id }}"
+            >
+              {{ language.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Fluency*</label>
+        <div class="w-3/4">
+          <select
+            name="fluency"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_language.fluency"
+            required
+          >
+            <option disabled selected>Fluency</option>
+            <option *ngFor="let fluency of fluencies" value="{{ fluency.id }}">
+              {{ fluency.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Competency*</label>
+        <div class="w-3/4">
+          <select
+            name="competency"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_language.competency"
+            required
+          >
+            <option disabled selected>Competency</option>
+            <option
+              *ngFor="let competency of competencies"
+              value="{{ competency.id }}"
+            >
+              {{ competency.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Comments</label>
+        <div class="w-3/4">
+          <textarea
+            name="comments"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_language.comments"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save</button
+        >&nbsp;&nbsp;<button
+          type="button"
+          (click)="hideForm()"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-gray-600
+            hover:bg-gray-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-gray-500
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div *ngIf="show_form == 'license'">
+  <div>
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add/Edit License
+    </h2>
+  </div>
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmitLicense(licenseForm.value)"
+      #licenseForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">License Type*</label>
+        <div class="w-3/4">
+          <select
+            name="license_type"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_license.license_id"
+            required
+          >
+            <option disabled selected>License Type</option>
+            <option
+              *ngFor="let license_type of license_types"
+              value="{{ license_type.id }}"
+            >
+              {{ license_type.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">License Number</label>
+        <div class="w-3/4">
+          <input
+            name="license_number"
+            type="text"
+            placeholder=""
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_license.license_no"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Issued Date</label>
+        <div class="w-3/4">
+          <input
+            name="issued_date"
+            type="date"
+            placeholder=""
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [ngModel]="_license.issued_date | date: 'yyyy-MM-dd'"
+            (ngModelChange)="_license.issued_date = $event"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Expiry Date</label>
+        <div class="w-3/4">
+          <input
+            name="expiry_date"
+            type="date"
+            placeholder=""
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [ngModel]="_license.expiry_date | date: 'yyyy-MM-dd'"
+            (ngModelChange)="_license.expiry_date = $event"
+          />
+        </div>
+      </div>
+
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save</button
+        >&nbsp;&nbsp;<button
+          type="button"
+          (click)="hideForm()"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-gray-600
+            hover:bg-gray-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-gray-500
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- Lists -->
+<div class="flex justify-between">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Work Experiences
+  </h2>
+  <div class="px-3" *ngIf="show_form != 'work_experience'">
+    <a (click)="addWorkExperience()" class="btn-action">Add Work Experience</a>
+  </div>
+</div>
+<div class="p-4">
+  <table class="w-full overflow-hidden">
+    <tr>
+      <th class="p-4">&nbsp;</th>
+      <th class="text-left">Company</th>
+      <th class="text-left">Job Title</th>
+      <th class="text-left">From</th>
+      <th class="text-left">To</th>
+      <th class="text-left">Comment</th>
+    </tr>
+    <tr
+      *ngFor="let work_experience of work_experiences; let index = index"
+      [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+    >
+      <td class="p-2">
+        <a
+          class="
+            bg-red-400
+            hover:
+            bg-red-500
+            text-white
+            px-1
+            py-1
+            rounded-md
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="deleteWorkExperience(work_experience)"
+          >&times;</a
+        >
+      </td>
+      <td>
+        <a
+          (click)="editWorkExperience(work_experience)"
+          class="
+            text-blue-400
+            hover:text-blue-600
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          >{{ work_experience.eexp_employer }}</a
+        >
+      </td>
+      <td>{{ work_experience.eexp_jobtit }}</td>
+      <td>{{ work_experience.eexp_from_date | date: "yyyy-MM-dd" }}</td>
+      <td>{{ work_experience.eexp_to_date | date: "yyyy-MM-dd" }}</td>
+      <td>
+        {{
+          work_experience.eexp_comments.substring(0, 10) +
+            (work_experience.eexp_comments.length > 10 ? "..." : "")
+        }}
+      </td>
+    </tr>
+  </table>
+</div>
+<div class="flex justify-between mt-4">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Education
+  </h2>
+  <div class="px-3" *ngIf="show_form != 'education'">
+    <a (click)="addEducation()" class="btn-action">Add Education</a>
+  </div>
+</div>
+<div class="p-4">
+  <table class="w-full overflow-hidden">
+    <tr>
+      <th class="p-4">&nbsp;</th>
+      <th class="text-left">Level</th>
+      <th class="text-left">Year</th>
+      <th class="text-left">GPA/Score</th>
+    </tr>
+    <tr
+      *ngFor="let education of educations; let index = index"
+      [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+    >
+      <td class="p-2">
+        <a
+          class="
+            bg-red-400
+            hover:
+            bg-red-500
+            text-white
+            px-1
+            py-1
+            rounded-md
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="deleteEducation(education)"
+          >&times;</a
+        >
+      </td>
+      <td>
+        <a
+          class="
+            text-blue-400
+            hover:text-blue-600
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="editEducation(education)"
+          >{{ education.education.name }}</a
+        >
+      </td>
+      <td>{{ education.year }}</td>
+      <td>{{ education.score }}</td>
+    </tr>
+  </table>
+</div>
+<div class="flex justify-between mt-4">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Skills
+  </h2>
+  <div class="px-3" *ngIf="show_form != 'skill'">
+    <a (click)="addSkill()" class="btn-action">Add Skill</a>
+  </div>
+</div>
+<div class="p-4">
+  <table class="w-full overflow-hidden">
+    <tr>
+      <th class="p-4">&nbsp;</th>
+      <th class="text-left">Skill</th>
+      <th class="text-left">Years of Experience</th>
+    </tr>
+    <tr
+      *ngFor="let skill of skills; let index = index"
+      [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+    >
+      <td class="p-2">
+        <a
+          class="
+            bg-red-400
+            hover:
+            bg-red-500
+            text-white
+            px-1
+            py-1
+            rounded-md
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="deleteSkill(skill)"
+          >&times;</a
+        >
+      </td>
+      <td>
+        <a
+          class="
+            text-blue-400
+            hover:text-blue-600
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="editSkill(skill)"
+          >{{ skill.skill.name }}</a
+        >
+      </td>
+      <td>{{ skill.years_of_exp }}</td>
+    </tr>
+  </table>
+</div>
+<div class="flex justify-between mt-4">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Languages
+  </h2>
+  <div class="px-3" *ngIf="show_form != 'language'">
+    <a (click)="addLanguage()" class="btn-action">Add Language</a>
+  </div>
+</div>
+<div class="p-4">
+  <table class="w-full overflow-hidden">
+    <tr>
+      <th class="p-4">&nbsp;</th>
+      <th class="text-left">Language</th>
+      <th class="text-left">Fluency</th>
+      <th class="text-left">Competency</th>
+      <th class="text-left">Comments</th>
+    </tr>
+    <tr
+      *ngFor="let language of languages; let index = index"
+      [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+    >
+      <td class="p-2">
+        <a
+          class="
+            bg-red-400
+            hover:
+            bg-red-500
+            text-white
+            px-1
+            py-1
+            rounded-md
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="deleteLanguage(language)"
+          >&times;</a
+        >
+      </td>
+      <td>
+        <a
+          class="
+            text-blue-400
+            hover:text-blue-600
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="editLanguage(language)"
+          >{{ language.language.name }}</a
+        >
+      </td>
+      <td>{{ language.fluency_text }}</td>
+      <td>{{ language.competency_text }}</td>
+      <td>{{ language.comments }}</td>
+    </tr>
+  </table>
+</div>
+<div class="flex justify-between mt-4">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Licenses
+  </h2>
+  <div class="px-3" *ngIf="show_form != 'license'">
+    <a (click)="addLicense()" class="btn-action">Add License</a>
+  </div>
+</div>
+<div class="p-4">
+  <table class="w-full overflow-hidden">
+    <tr>
+      <th class="p-4">&nbsp;</th>
+      <th class="text-left">License Type</th>
+      <th class="text-left">Issued Date</th>
+      <th class="text-left">Expiry Date</th>
+    </tr>
+    <tr
+      *ngFor="let license of licenses; let index = index"
+      [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+    >
+      <td class="p-2">
+        <a
+          class="
+            bg-red-400
+            hover:
+            bg-red-500
+            text-white
+            px-1
+            py-1
+            rounded-md
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="deleteLicense(license)"
+          >&times;</a
+        >
+      </td>
+      <td>
+        <a
+          class="
+            text-blue-400
+            hover:text-blue-600
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="editLicense(license)"
+          >{{ license.license.name }}</a
+        >
+      </td>
+      <td>{{ license.license_issued_date | date: "yyyy-MM-dd" }}</td>
+      <td>{{ license.license_expiry_date | date: "yyyy-MM-dd" }}</td>
+    </tr>
+  </table>
+</div>

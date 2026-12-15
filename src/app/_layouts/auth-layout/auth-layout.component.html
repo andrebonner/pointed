@@ -1,0 +1,47 @@
+<!--
+  This example requires Tailwind CSS v2.0+
+
+  This example requires some changes to your config:
+
+  ```
+  // tailwind.config.js
+  module.exports = {
+    // ...
+    plugins: [
+      // ...
+      require('@tailwindcss/forms'),
+    ]
+  }
+  ```
+-->
+<div
+  class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8"
+  style="
+    background-image: url('{{ image }}');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  "
+>
+  <div>
+    <div class="py-6">
+      <img
+      class="mx-auto h-12 w-auto"
+      src="/assets/images/icon/workflow-mark-indigo-600.svg"
+      alt="Workflow"
+    />
+    </div>
+
+    <!-- Card with shadow -->
+    <div class="max-w-md w-full space-y-4 shadow border p-6 bg-white">
+      <router-outlet></router-outlet>
+    </div>
+
+    <div class="text-white text-center py-6">
+      <h3>Pointed</h3>
+      <p>&copy; 2021</p>
+    </div>
+
+  </div>
+</div>
+

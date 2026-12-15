@@ -1,0 +1,35 @@
+<!-- This example requires Tailwind CSS v2.0+ -->
+
+<div class="px-4 py-6 sm:px-0 bg-white border-gray-400 shadow h-full">
+  <div class="flex justify-between">
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Job Titles
+    </h2>
+    <div class="px-3">
+      <a routerLink="/admin/job-titles/add" class="btn-action">Add Job Title</a>
+    </div>
+  </div>
+
+  <div class="flex">
+    <table class="w-full overflow-hidden">
+      <tr>
+        <th class="p-4">&nbsp;</th>
+        <th class="text-left">Job Title</th>
+        <th class="text-left">Job Description</th>
+      </tr>
+      <tr
+        [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+        (click)="editJobTitle(job_title.id)"
+        *ngFor="let job_title of job_titles; let index = index"
+      >
+        <td class="p-4">&nbsp;</td>
+        <td>{{ job_title.job_title }}</td>
+        <td>{{ job_title.job_description }}</td>
+      </tr>
+    </table>
+  </div>
+  <app-pagination
+    [data]="records"
+    (pageChange)="getRecords($event)"
+  ></app-pagination>
+</div>

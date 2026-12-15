@@ -1,0 +1,161 @@
+<div *ngIf="show_form">
+  <div>
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Add/Edit Dependent
+    </h2>
+  </div>
+
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmit(dependentForm.value)"
+      #dependentForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Name*</label>
+        <div class="w-3/4">
+          <input
+            name="name"
+            type="text"
+            placeholder="Name"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_dependent.ed_name"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Relationship*</label>
+        <div class="w-3/4">
+          <input
+            name="relation"
+            type="text"
+            placeholder="Relation"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="_dependent.ed_relationship"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Date of Birth</label>
+        <div class="w-3/4">
+          <input
+            type="date"
+            name="date_of_birth"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="_dependent.ed_date_of_birth"
+          />
+        </div>
+      </div>
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save</button
+        >&nbsp;&nbsp;<button
+          type="button"
+          (click)="hideForm()"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-gray-600
+            hover:bg-gray-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-gray-500
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="flex justify-between">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Assigned Dependents
+  </h2>
+  <div class="px-3" *ngIf="!show_form">
+    <a (click)="addDependent()" class="btn-action">Add Dependent</a>
+  </div>
+</div>
+
+<div class="p-4">
+  <table class="w-full overflow-hidden">
+    <tr>
+      <th class="p-4">&nbsp;</th>
+      <th class="text-left">Name</th>
+      <th class="text-left">Relationship</th>
+      <th class="text-left">Date of Birth</th>
+    </tr>
+    <tr
+      *ngFor="let dependent of dependents; let index = index"
+      [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+    >
+      <td class="p-2">
+        <a
+          class="
+            bg-red-400
+            hover:
+            bg-red-500
+            text-white
+            px-1
+            py-1
+            rounded-md
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="deleteDependent(dependent)"
+          >&times;</a
+        >
+      </td>
+      <td>
+        <a
+          class="
+            text-blue-400
+            hover:text-blue-600
+            text-sm
+            font-medium
+            cursor-pointer
+          "
+          (click)="editDependent(dependent)"
+          >{{ dependent.ed_name }}</a
+        >
+      </td>
+      <td>{{ dependent.ed_relationship }}</td>
+      <td>{{ dependent.ed_date_of_birth }}</td>
+    </tr>
+  </table>
+</div>

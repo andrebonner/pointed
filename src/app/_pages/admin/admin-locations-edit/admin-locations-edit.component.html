@@ -1,0 +1,158 @@
+<!-- This example requires Tailwind CSS v2.0+ -->
+
+<div class="px-4 py-6 sm:px-0 bg-white border-gray-400 shadow h-full">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Add/Edit Location
+  </h2>
+
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmit(adminLocationForm.value)"
+      #adminLocationForm="ngForm"
+      method="POST"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Name*</label>
+        <div class="w-3/4">
+          <input
+            name="name"
+            type="text"
+            placeholder="Name"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="location.name"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Country*</label>
+        <div class="w-3/4">
+          <select
+            name="country"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="location.country_code"
+            required
+          >
+            <option disabled selected>Country</option>
+            <option
+              *ngFor="let country of countries"
+              value="{{ country.cou_code }}"
+            >
+              {{ country.cou_name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">State/Province*</label>
+        <div class="w-3/4">
+          <input
+            type="text"
+            placeholder="State/Province"
+            name="state"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="location.province"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Address*</label>
+        <div class="w-3/4">
+          <textarea
+            name="address"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="location.address"
+          ></textarea>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Zip/Postal Code*</label>
+        <div class="w-3/4">
+          <input
+            type="text"
+            placeholder="Zip/Postal Code"
+            name="postal_code"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="location.zip_code"
+            required
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Phone</label>
+        <div class="w-3/4">
+          <input
+            type="tel"
+            placeholder="(xxx) xxx-xxxx"
+            name="phone"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="location.phone"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Fax</label>
+        <div class="w-3/4">
+          <input
+            type="tel"
+            placeholder="(xxx) xxx-xxxx"
+            name="fax"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="location.fax"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Email</label>
+        <div class="w-3/4">
+          <input
+            type="email"
+            placeholder="Email"
+            name="email"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="location.email"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Notes*</label>
+        <div class="w-3/4">
+          <textarea
+            name="notes"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="location.notes"
+          ></textarea>
+        </div>
+      </div>
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

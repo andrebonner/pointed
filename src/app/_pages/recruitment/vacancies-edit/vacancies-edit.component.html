@@ -1,0 +1,166 @@
+<!-- This example requires Tailwind CSS v2.0+ -->
+
+<div class="px-4 py-6 sm:px-0 bg-white border-gray-400 shadow h-full">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Add/Edit Job Vacancy
+  </h2>
+
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmit(jobVacancyForm.value)"
+      #jobVacancyForm="ngForm"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Job Title*</label>
+        <div class="w-3/4">
+          <select
+            name="job_title"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="job_vacancy.job_title_code"
+            [ngClass]="{
+              'bg-red-200':
+                !jobVacancyForm.controls.job_title?.valid &&
+                (jobVacancyForm.controls.job_title?.dirty ||
+                  jobVacancyForm.controls.job_title?.touched)
+            }"
+          >
+            <option disabled selected>Job Title</option>
+            <option [value]="job_title.id" *ngFor="let job_title of job_titles">
+              {{ job_title.job_title }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Vacancy Name*</label>
+        <div class="w-3/4">
+          <input
+            name="name"
+            type="text"
+            placeholder="Name"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="job_vacancy.name"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Hiring Manager*</label>
+        <div class="w-3/4">
+          <input
+            name="search"
+            type="text"
+            placeholder="Type a hint.."
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            #search
+            (keyup)="searchEmployee(search.value)"
+            [ngModel]="emp_full_name"
+          />
+          <dl
+            *ngIf="empResults"
+            class="absolute mt-0 py-2 w-48 bg-white rounded-md shadow-xl z-20"
+          >
+            <dt
+              *ngFor="let emp of empResults"
+              class="
+                block
+                px-4
+                py-2
+                text-sm
+                capitalize
+                text-gray-700
+                hover:bg-blue-500 hover:text-white
+              "
+              (click)="selectEmployee(emp)"
+            >
+              {{ emp.emp_full_name }}
+            </dt>
+          </dl>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Number of Positions</label>
+        <div class="w-3/4">
+          <input
+            name="no_of_positions"
+            type="number"
+            placeholder="#"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="job_vacancy.no_of_positions"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Job Description</label>
+        <div class="w-3/4">
+          <textarea
+            name="job_description"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="job_vacancy.description"
+          ></textarea>
+        </div>
+      </div>
+      <div class="flex py-4 w-1/2">
+        <label class="w-1/4 text-blue-600" for="status">Active</label>
+        <div class="w-3/4">
+          <input
+            id="status"
+            name="status"
+            type="checkbox"
+            placeholder=""
+            class="rounded-md"
+            [(ngModel)]="job_vacancy.status"
+          />
+        </div>
+      </div>
+      <div class="flex py-4 w-1/2">
+        <label class="w-1/4 text-blue-600" for="published_in_feed"
+          >Published in Feed</label
+        >
+        <div class="w-3/4">
+          <input
+            id="published_in_feed"
+            name="published_in_feed"
+            type="checkbox"
+            placeholder=""
+            class="rounded-md"
+            [(ngModel)]="job_vacancy.published_in_feed"
+          />
+        </div>
+      </div>
+
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

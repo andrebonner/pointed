@@ -1,0 +1,64 @@
+<!-- This example requires Tailwind CSS v2.0+ -->
+
+<div class="px-4 py-6 sm:px-0 bg-white border-gray-400 shadow h-full">
+  <div class="flex justify-between align-middle">
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Vacancies
+    </h2>
+    <div class="px-3 block">
+      <div class="ml-auto mr-0 my-2 py-3 border-gray-400">
+        <select class="mx-1 rounded-md border-gray-400 focus:bg-white">
+          <option disabled selected>Job Title</option>
+          <option>First Name</option>
+        </select>
+        <input
+          type="text"
+          class="mx-1 rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+          placeholder="Search Candidates"
+        />
+      </div>
+    </div>
+    <div class="px-3">
+      <a routerLink="/recruitment/vacancies/add" class="btn-action"
+        >Add Vacancy</a
+      >
+    </div>
+  </div>
+
+  <div class="mt-6 block border-t-2 pt-4">
+    <table class="w-full overflow-hidden">
+      <tr>
+        <th class="p-4">&nbsp;</th>
+        <th class="text-left">Vacancy</th>
+
+        <th class="text-left">Job Title</th>
+        <th class="text-left">Hiring Manager</th>
+
+        <th class="text-left">Status</th>
+      </tr>
+      <tr
+        [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+        *ngFor="let vacancy of vacancies; let index = index"
+      >
+        <td class="p-4">&nbsp;</td>
+        <td>{{ vacancy.name }}</td>
+        <td>
+          <a
+            [routerLink]="'/recruitment/vacancies/edit/' + vacancy?.id"
+            class="text-gray-600 hover:text-gray-700 hover:text-underline"
+            >{{ vacancy?.job_title?.job_title }}</a
+          >
+        </td>
+        <td>
+          {{ vacancy?.hiring_manager?.emp_full_name }}
+        </td>
+
+        <td>{{ vacancy.status_name }}</td>
+      </tr>
+    </table>
+    <app-pagination
+      [data]="records"
+      (pageChange)="getRecords($event)"
+    ></app-pagination>
+  </div>
+</div>

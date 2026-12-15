@@ -1,0 +1,261 @@
+<h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+  Personal Details
+</h2>
+<div class="p-4 border-b-2 border-black mb-4 pb-4">
+  <form
+    class="mt-8 w-full"
+    (ngSubmit)="onSubmit(editEmployeeForm.value)"
+    #editEmployeeForm="ngForm"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <div class="flex py-2 border-b border-black mb-4 pb-4">
+      <div class="flex items-center w-1/2">
+        <label class="w-1/4">Full Name*</label>
+        <div class="flex w-3/4">
+          <div class="mr-2">
+            <label class="block text-gray-400"
+              >First Name<span class="text-red-500">*</span></label
+            ><input
+              name="emp_firstname"
+              type="text"
+              placeholder="First Name"
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              required
+              [(ngModel)]="employee.emp_firstname"
+            />
+          </div>
+          <div class="mx-2">
+            <label class="block text-gray-400">Middle Name</label
+            ><input
+              name="emp_middle_name"
+              type="text"
+              placeholder="Middle Name"
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              [(ngModel)]="employee.emp_middle_name"
+            />
+          </div>
+          <div class="mx-2">
+            <label class="block text-gray-400"
+              >Last Name<span class="text-red-500">*</span></label
+            ><input
+              name="emp_lastname"
+              type="text"
+              placeholder="Last Name"
+              class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+              required
+              [(ngModel)]="employee.emp_lastname"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex py-2">
+      <div class="flex w-1/2 items-center">
+        <label class="w-1/4">Employee Id</label>
+        <div class="w-3/4">
+          <input
+            name="employee_id"
+            type="text"
+            placeholder="Employee Id"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="employee.employee_id"
+          />
+        </div>
+      </div>
+      <div class="flex w-1/2 items-center">
+        <label class="w-1/4">Other Id</label>
+        <div class="w-3/4">
+          <input
+            name="emp_other_id"
+            type="text"
+            placeholder="Other Id"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="employee.emp_other_id"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="flex py-2">
+      <div class="flex items-center w-1/2">
+        <label class="w-1/4">Driver's License No</label>
+        <div class="w-3/4">
+          <input
+            name="emp_dri_lice_num"
+            type="text"
+            placeholder="Driver's License"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="employee.emp_dri_lice_num"
+          />
+        </div>
+      </div>
+      <div class="flex items-center w-1/2">
+        <label class="w-1/4">License Expiry Date</label>
+        <div class="w-3/4">
+          <input
+            name="emp_dri_lice_exp_date"
+            type="date"
+            placeholder="Expiry Date"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="employee.emp_dri_lice_exp_date"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="flex py-2 border-b border-black mb-4 pb-4">
+      <div class="flex items-center w-1/2">
+        <label class="w-1/4">SSN Number</label>
+        <div class="w-3/4">
+          <input
+            name="emp_ssn_num"
+            type="text"
+            placeholder="SSN Number"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="employee.emp_ssn_num"
+          />
+        </div>
+      </div>
+      <div class="flex items-center w-1/2">
+        <label class="w-1/4">SIN Number</label>
+        <div class="w-3/4">
+          <input
+            name="emp_sin_num"
+            type="text"
+            placeholder="SIN Number"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="employee.emp_sin_num"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="flex py-2">
+      <div class="flex items-center w-1/2">
+        <label class="w-1/4">Gender*</label>
+        <div class="mr-3">
+          <input
+            name="emp_gender"
+            type="radio"
+            placeholder=""
+            class="rounded-md bg-gray-300 border-gray-400"
+            required
+            value="1"
+            [(ngModel)]="employee.emp_gender"
+          />
+          <label>Male</label>
+        </div>
+        <div class="ml-3">
+          <input
+            name="emp_gender"
+            type="radio"
+            placeholder=""
+            class="rounded-md bg-gray-300 border-gray-400"
+            required
+            value="2"
+            [(ngModel)]="employee.emp_gender"
+          />
+          <label>Female</label>
+        </div>
+      </div>
+      <div class="flex items-center w-1/2">
+        <label class="w-1/4">Martial Status*</label>
+        <div class="w-3/4">
+          <select
+            name="emp_marital_status"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="employee.emp_marital_status"
+          >
+            <option disabled selected>Status</option>
+            <option>Single</option>
+            <option>Married</option>
+            <option>Divorced</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="flex py-2 border-b border-black mb-4 pb-4">
+      <div class="flex items-center w-1/2">
+        <label class="w-1/4">Nationality*</label>
+        <div class="w-3/4">
+          <select
+            name="nation_code"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="employee.nation_code"
+          >
+            <option disabled selected>Nationality</option>
+            <option
+              *ngFor="let nationality of nationalities"
+              [value]="nationality.id"
+            >
+              {{ nationality.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex items-center w-1/2">
+        <label class="w-1/4">Date of Birth</label>
+        <div class="w-3/4">
+          <input
+            name="emp_birthday"
+            type="date"
+            placeholder="Date of Birth"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="employee.emp_birthday"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="flex py-2 items-center w-1/2">
+      <label class="w-1/4">Nick Name</label>
+      <div class="w-3/4">
+        <input
+          name="emp_nick_name"
+          type="text"
+          placeholder="Nick Name"
+          class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+          required
+          [(ngModel)]="employee.emp_nick_name"
+        />
+      </div>
+    </div>
+    <div class="flex py-2 items-center w-1/2">
+      <label class="w-1/4">Military Service</label>
+      <div class="w-3/4">
+        <input
+          name="emp_military_service"
+          type="text"
+          placeholder="Military Service"
+          class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+          required
+          [(ngModel)]="employee.emp_military_service"
+        />
+      </div>
+    </div>
+
+    <div class="flex">
+      <button
+        type="submit"
+        class="
+          group
+          relative
+          flex
+          justify-center
+          py-2
+          px-4
+          border border-transparent
+          text-sm
+          font-medium
+          rounded-md
+          text-white
+          bg-green-600
+          hover:bg-green-700
+          focus:outline-none
+          focus:ring-2 focus:ring-offset-2 focus:ring-green-500
+        "
+      >
+        Save
+      </button>
+    </div>
+  </form>
+</div>

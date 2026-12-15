@@ -1,0 +1,268 @@
+<!-- This example requires Tailwind CSS v2.0+ -->
+
+<div class="px-4 py-6 sm:px-0 bg-white border-gray-400 shadow h-full">
+  <div class="flex justify-between align-middle">
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Manage Employees
+    </h2>
+    <div class="px-3 block">
+      <button class="btn-action" (click)="openModal()">
+        Incomplete Hirings
+      </button>
+      <button class="btn-action" (click)="exportEmployees()">
+        <!-- Heroicon name: outline/dowload -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          class="h-5 w-5 inline"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+          /></svg
+        >Export
+      </button>
+      <button class="btn-action" (click)="importEmployees()">
+        <!-- Heroicon name: outline/upload -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          class="h-5 w-5 inline"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
+          /></svg
+        >Bulk Import
+      </button>
+      <a routerLink="/employees/add" class="btn-action">Hire New Employee</a>
+      <button
+        class="
+          ml-2
+          border
+          px-2
+          py-2
+          rounded-l
+          uppercase
+          transition
+          ease-in
+          duration-150
+          outline-none
+          focus:outline-none
+        "
+        [ngClass]="{
+          'bg-white text-blue-400 hover:bg-blue-400 hover:text-white':
+            display_mode == 'grid',
+          'bg-blue-400 text-white hover:bg-blue-300 hover:text-gray-200':
+            display_mode == 'list'
+        }"
+        (click)="switch('list')"
+      >
+        <!-- Heroicon name: solid/list-->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </button>
+      <button
+        class="
+          mr-2
+          border
+          px-2
+          py-2
+          rounded-r
+          uppercase
+          transition
+          ease-in
+          duration-150
+          outline-none
+          focus:outline-none
+        "
+        [ngClass]="{
+          'bg-blue-400 text-white hover:bg-blue-300 hover:text-white':
+            display_mode == 'grid',
+          'bg-white text-blue-400 hover:bg-blue-400 hover:text-white':
+            display_mode == 'list'
+        }"
+        (click)="switch('grid')"
+      >
+        <!-- Heroicon name: solid/view-grid-->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+        >
+          <path
+            d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+          />
+        </svg>
+      </button>
+      <div class="ml-auto mr-0 my-2 py-3 border-gray-400">
+        <select class="mx-1 rounded-md border-gray-400 focus:bg-white">
+          <option disabled selected>Type</option>
+          <option>First Name</option>
+        </select>
+        <input
+          type="text"
+          class="mx-1 rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+          placeholder="Search Employees"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="mt-6 block border-t-2 pt-4">
+    <app-grid-employees
+      [show]="display_mode == 'grid'"
+      [employees]="employees"
+    ></app-grid-employees>
+    <app-list-employees
+      [show]="display_mode == 'list'"
+      [employees]="employees"
+    ></app-list-employees>
+    <app-pagination
+      [data]="records"
+      (pageChange)="getRecords($event)"
+    ></app-pagination>
+  </div>
+</div>
+
+<app-modal id="hire_emp">
+  <p role="modal-header" class="font-semibold text-gray-800">Add a step</p>
+
+  <div role="modal-body" class="flex flex-col px-6 py-5 bg-gray-50">
+    <p class="mb-2 font-semibold text-gray-700">Bots Message</p>
+    <textarea
+      type="text"
+      name=""
+      placeholder="Type message..."
+      class="p-5 mb-5 bg-white border border-gray-200 rounded shadow-sm h-36"
+      id=""
+    ></textarea>
+    <div class="flex flex-col sm:flex-row items-center mb-5 sm:space-x-5">
+      <div class="w-full sm:w-1/2">
+        <p class="mb-2 font-semibold text-gray-700">Customer Response</p>
+        <select
+          type="text"
+          name=""
+          class="
+            w-full
+            p-5
+            bg-white
+            border border-gray-200
+            rounded
+            shadow-sm
+            appearance-none
+          "
+          id=""
+        >
+          <option value="0">Add service</option>
+        </select>
+      </div>
+      <div class="w-full sm:w-1/2 mt-2 sm:mt-0">
+        <p class="mb-2 font-semibold text-gray-700">Next step</p>
+        <select
+          type="text"
+          name=""
+          class="
+            w-full
+            p-5
+            bg-white
+            border border-gray-200
+            rounded
+            shadow-sm
+            appearance-none
+          "
+          id=""
+        >
+          <option value="0">Book Appointment</option>
+        </select>
+      </div>
+    </div>
+    <hr />
+
+    <div class="flex items-center mt-5 mb-3 space-x-4">
+      <input
+        class="inline-flex rounded-full"
+        type="checkbox"
+        id="check1"
+        name="check1"
+      />
+      <label class="inline-flex font-semibold text-gray-400" for="check1">
+        Add a crew</label
+      ><br />
+      <input
+        class="inline-flex"
+        type="checkbox"
+        id="check2"
+        name="check2"
+        checked
+      />
+      <label class="inline-flex font-semibold text-blue-500" for="check2">
+        Add a specific agent</label
+      ><br />
+    </div>
+    <div
+      class="
+        flex flex-row
+        items-center
+        justify-between
+        p-5
+        bg-white
+        border border-gray-200
+        rounded
+        shadow-sm
+      "
+    >
+      <div class="flex flex-row items-center">
+        <img
+          class="w-10 h-10 mr-3 rounded-full"
+          src="https://randomuser.me/api/portraits/lego/7.jpg"
+          alt=""
+        />
+        <div class="flex flex-col">
+          <p class="font-semibold text-gray-800">Xu Lin Bashir</p>
+          <p class="text-gray-400">table.co</p>
+        </div>
+      </div>
+      <h1 class="font-semibold text-red-400">Remove</h1>
+    </div>
+  </div>
+
+  <div
+    role="modal-footer"
+    class="
+      flex flex-row
+      items-center
+      justify-between
+      p-5
+      bg-white
+      border-t border-gray-200
+      rounded-bl-lg rounded-br-lg
+    "
+  >
+    <a class="">
+      <p class="font-semibold text-gray-600">Cancel</p>
+    </a>
+
+    <button class="px-4 py-2 text-white font-semibold bg-blue-500 rounded">
+      Save
+    </button>
+  </div>
+</app-modal>

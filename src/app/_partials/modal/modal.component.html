@@ -1,0 +1,32 @@
+<!-- component -->
+<div
+  class="fixed z-10 inset-0 overflow-y-auto"
+  [ngClass]="{ hidden: !show_modal }"
+>
+  <div
+    class="flex flex-col w-11/12 sm:w-5/6 lg:w-1/2 max-w-2xl mt-5 mx-auto rounded-lg border border-gray-300 shadow-xl app-modal"
+  >
+    <div
+      class="flex flex-row justify-between p-6 bg-white border-b border-gray-200 rounded-tl-lg rounded-tr-lg"
+    >
+      <ng-content select="p[role=modal-header]"></ng-content>
+      <a (click)="close()" class="text-black-400 hover:text-red-300">
+        <svg
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          ></path></svg
+      ></a>
+    </div>
+    <ng-content select="div[role=modal-body]"></ng-content>
+    <ng-content select="div[role=modal-footer]"></ng-content>
+  </div>
+</div>

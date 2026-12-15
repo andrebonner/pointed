@@ -1,0 +1,146 @@
+<!-- This example requires Tailwind CSS v2.0+ -->
+
+<div class="px-4 py-6 sm:px-0 bg-white border-gray-400 shadow h-full">
+  <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+    Add/Edit Job Title
+  </h2>
+
+  <div class="p-4">
+    <form
+      class="mt-8 w-full"
+      (ngSubmit)="onSubmit(adminJobTitleForm.value)"
+      #adminJobTitleForm="ngForm"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Job Title*</label>
+        <div class="w-3/4">
+          <input
+            name="job_title"
+            type="text"
+            placeholder="Job Title"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            required
+            [(ngModel)]="job_title.job_title"
+          />
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Job Description</label>
+        <div class="w-3/4">
+          <textarea
+            name="job_description"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="job_title.job_description"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Job Specification</label>
+        <div class="w-3/4">
+          <div
+            class=""
+            *ngIf="
+              !job_spec_attachment?.job_title_id ||
+              !job_title?.job_specification_attachment.job_title_id
+            "
+          >
+            <input
+              name="job_specification"
+              type="file"
+              placeholder=""
+              class="rounded-md bg-gray-300 border-gray-400"
+              accept="image/*,.doc, .docx,.ppt, .pptx,.txt,.pdf"
+              (change)="addSpecification($event)"
+              ngModel
+            /><br />
+            <label>Accepts up to 1mb</label>
+          </div>
+          <div class="" *ngIf="job_spec_attachment?.job_title_id">
+            <a
+              target="_blank"
+              [href]="job_spec_attachment.file_url"
+              class="text-blue-400 hover:underline hover:text-blue-300"
+              >{{ job_spec_attachment.file_name }}</a
+            >
+            <br />
+            <div class="flex">
+              <div class="mr-3">
+                <input
+                  name="check_current"
+                  type="radio"
+                  class="rounded-md bg-gray-300 border-gray-400"
+                  value="1"
+                  [(ngModel)]="check_current"
+                  (change)="doCheckCurrent(1)"
+                />
+                <label>Keep Current</label>
+              </div>
+              <div class="mr-3">
+                <input
+                  name="check_current"
+                  type="radio"
+                  class="rounded-md bg-gray-300 border-gray-400"
+                  value="2"
+                  [(ngModel)]="check_current"
+                  (change)="doCheckCurrent(2)"
+                />
+                <label>Delete Current</label>
+              </div>
+              <div class="mr-3">
+                <input
+                  name="check_current"
+                  type="radio"
+                  class="rounded-md bg-gray-300 border-gray-400"
+                  value="3"
+                  [(ngModel)]="check_current"
+                  (change)="doCheckCurrent(3)"
+                />
+                <label>Replace Current</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex py-2 w-1/2">
+        <label class="w-1/4">Notes</label>
+        <div class="w-3/4">
+          <textarea
+            name="notes"
+            class="rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+            [(ngModel)]="job_title.note"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="flex">
+        <button
+          type="submit"
+          class="
+            group
+            relative
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

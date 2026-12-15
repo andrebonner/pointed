@@ -1,0 +1,415 @@
+<!-- This example requires Tailwind CSS v2.0+ -->
+
+<div class="bg-white border-gray-400 shadow h-full">
+  <h2
+    class="
+      sm:text-3xl
+      text-lg
+      font-semibold
+      leading-tight
+      text-gray-900
+      sm:pl-6
+      pl-2
+    "
+  >
+    General Information
+  </h2>
+  <div class="p-4">
+    <form
+      class="w-full"
+      (ngSubmit)="onSubmit(adminInformationForm)"
+      #adminInformationForm="ngForm"
+      method="POST"
+    >
+      <div class="flex flex-col md:flex-row py-2">
+        <div class="flex md:w-1/2 items-center">
+          <div class="w-1/4">
+            <label class="w-full text-sm md:text-base" for="name"
+              >Organization Name*</label
+            >
+          </div>
+
+          <div class="flex w-3/4">
+            <input
+              type="text"
+              placeholder="Organization Name"
+              class="
+                rounded-md
+                bg-gray-300
+                border-gray-400
+                focus:bg-white
+                text-sm
+                md:text-base
+              "
+              [ngClass]="{
+                'bg-red-200':
+                  !adminInformationForm.controls.name?.valid &&
+                  (adminInformationForm.controls.name?.dirty ||
+                    adminInformationForm.controls.name?.touched)
+              }"
+              id="name"
+              name="name"
+              [(ngModel)]="gen_info.name"
+              required
+            />
+            <span
+              class="block text-sm"
+              *ngIf="
+                adminInformationForm.controls.name?.invalid &&
+                (adminInformationForm.controls.name?.dirty ||
+                  adminInformationForm.controls.name?.touched)
+              "
+              >This field is required</span
+            >
+          </div>
+        </div>
+
+        <div class="flex md:w-1/2 items-center">
+          <label class="w-1/4 text-sm md:text-base" for="tax_id">Tax ID</label>
+          <div class="flex w-3/4">
+            <input
+              type="number"
+              placeholder="Tax ID"
+              class="
+                rounded-md
+                bg-gray-300
+                border-gray-400
+                focus:bg-white
+                text-sm
+                md:text-base
+              "
+              id="tax_id"
+              name="tax_id"
+              [(ngModel)]="gen_info.tax_id"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row py-4 border-b border-black">
+        <div class="flex md:w-1/2 items-center">
+          <label class="w-1/4 text-sm md:text-base" for="numberOfEmployees"
+            >No. of Employees</label
+          >
+          <div class="w-3/4">
+            <label id="numberOfEmployees" class="text-gray-400">{{
+              num_employees
+            }}</label>
+          </div>
+        </div>
+        <div class="flex md:w-1/2 items-center">
+          <label class="w-1/4 text-sm md:text-base" for="registration_number"
+            >Registration No.</label
+          >
+          <div class="flex w-3/4">
+            <input
+              type="number"
+              placeholder="Registration Number"
+              class="
+                rounded-md
+                bg-gray-300
+                border-gray-400
+                focus:bg-white
+                text-sm
+                md:text-base
+              "
+              id="registration_number"
+              name="registration_number"
+              [(ngModel)]="gen_info.registration_number"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row py-4">
+        <div class="flex md:w-1/2 items-center">
+          <label class="w-1/4 text-sm md:text-base" for="phone">Phone</label>
+          <div class="w-3/4">
+            <input
+              type="tel"
+              placeholder="(xxx) xxx-xxxx"
+              class="
+                rounded-md
+                bg-gray-300
+                border-gray-400
+                focus:bg-white
+                text-sm
+                md:text-base
+              "
+              id="phone"
+              name="phone"
+              [(ngModel)]="gen_info.phone"
+            />
+          </div>
+        </div>
+        <div class="flex md:w-1/2 items-center">
+          <label class="w-1/4 text-sm md:text-base" for="fax">Fax</label>
+          <div class="w-3/4">
+            <input
+              type="tel"
+              placeholder="(xxx) xxx-xxxx"
+              class="
+                rounded-md
+                bg-gray-300
+                border-gray-400
+                focus:bg-white
+                text-sm
+                md:text-base
+              "
+              id="fax"
+              name="fax"
+              [(ngModel)]="gen_info.fax"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row py-4 border-b border-black">
+        <div class="flex md:w-1/2 items-center">
+          <label class="w-1/4 text-sm md:text-base" for="email">Email</label>
+          <div class="w-3/4">
+            <input
+              type="email"
+              placeholder="Email"
+              class="
+                rounded-md
+                bg-gray-300
+                border-gray-400
+                focus:bg-white
+                text-sm
+                md:text-base
+              "
+              id="email"
+              name="email"
+              [(ngModel)]="gen_info.email"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row py-4">
+        <div class="flex md:w-1/2 items-center">
+          <label class="w-1/4 text-sm md:text-base" for="street1"
+            >Address Street 1*</label
+          >
+          <div class="w-3/4">
+            <input
+              type="text"
+              placeholder="Street 1"
+              class="
+                rounded-md
+                bg-gray-300
+                border-gray-400
+                focus:bg-white
+                text-sm
+                md:text-base
+              "
+              [ngClass]="{
+                'bg-red-200':
+                  !adminInformationForm.controls.street1?.valid &&
+                  (adminInformationForm.controls.street1?.dirty ||
+                    adminInformationForm.controls.street1?.touched)
+              }"
+              id="street1"
+              name="street1"
+              [(ngModel)]="gen_info.street1"
+              required
+            />
+          </div>
+        </div>
+        <div class="flex md:w-1/2 items-center">
+          <label class="w-1/4 text-sm md:text-base" for="street2"
+            >Address Street 2</label
+          >
+          <div class="w-3/4">
+            <input
+              type="text"
+              placeholder="Street 2"
+              class="
+                rounded-md
+                bg-gray-300
+                border-gray-400
+                focus:bg-white
+                text-sm
+                md:text-base
+              "
+              id="street2"
+              name="street2"
+              [(ngModel)]="gen_info.street2"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row py-2">
+        <div class="flex md:w-1/2 items-center">
+          <label class="w-1/4 text-sm md:text-base" for="city">City*</label>
+          <div class="w-3/4">
+            <input
+              type="text"
+              placeholder="City"
+              class="
+                rounded-md
+                bg-gray-300
+                border-gray-400
+                focus:bg-white
+                text-sm
+                md:text-base
+              "
+              [ngClass]="{
+                'bg-red-200':
+                  !adminInformationForm.controls.city?.valid &&
+                  (adminInformationForm.controls.city?.dirty ||
+                    adminInformationForm.controls.city?.touched)
+              }"
+              id="city"
+              name="city"
+              [(ngModel)]="gen_info.city"
+              required
+            />
+          </div>
+        </div>
+        <div class="flex md:w-1/2 items-center">
+          <label class="w-1/4 text-sm md:text-base" for="province"
+            >State/Province*</label
+          >
+          <div class="w-3/4">
+            <input
+              type="text"
+              placeholder="State/Province"
+              class="
+                rounded-md
+                bg-gray-300
+                border-gray-400
+                focus:bg-white
+                text-sm
+                md:text-base
+              "
+              [ngClass]="{
+                'bg-red-200':
+                  adminInformationForm.controls.province?.invalid &&
+                  (adminInformationForm.controls.province?.dirty ||
+                    adminInformationForm.controls.province?.touched)
+              }"
+              id="province"
+              name="province"
+              [(ngModel)]="gen_info.province"
+              required
+            />
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row py-2">
+        <div class="flex md:w-1/2 items-center">
+          <label class="w-1/4 text-sm md:text-base" for="zip_code"
+            >Zip/Postal Code*</label
+          >
+          <div class="w-3/4">
+            <input
+              type="text"
+              placeholder="Zip/Postal Code"
+              class="
+                rounded-md
+                bg-gray-300
+                border-gray-400
+                focus:bg-white
+                text-sm
+                md:text-base
+              "
+              [ngClass]="{
+                'bg-red-200':
+                  !adminInformationForm.controls.zip_code?.valid &&
+                  (adminInformationForm.controls.zip_code?.dirty ||
+                    adminInformationForm.controls.zip_code?.touched)
+              }"
+              id="zip_code"
+              name="zip_code"
+              [(ngModel)]="gen_info.zip_code"
+              required
+            />
+          </div>
+        </div>
+        <div class="flex md:w-1/2 items-center">
+          <label class="w-1/4 text-sm md:text-base" for="country"
+            >Country*</label
+          >
+          <div class="w-3/4">
+            <select
+              class="
+                rounded-md
+                bg-gray-300
+                border-gray-400
+                focus:bg-white
+                text-sm
+                md:text-base
+                w-full
+              "
+              [ngClass]="{
+                'bg-red-200':
+                  !adminInformationForm.controls.country?.valid &&
+                  (adminInformationForm.controls.country?.dirty ||
+                    adminInformationForm.controls.country?.touched)
+              }"
+              id="country"
+              name="country"
+              [(ngModel)]="gen_info.country"
+              required
+            >
+              <option disabled selected>Country</option>
+
+              <option
+                *ngFor="let country of countries"
+                value="{{ country.cou_code }}"
+              >
+                {{ country.cou_name }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="flex py-2 md:w-1/2 items-center">
+        <label class="w-1/4 text-sm md:text-base" for="note">Note</label>
+        <div class="w-3/4">
+          <textarea
+            class="
+              rounded-md
+              bg-gray-300
+              border-gray-400
+              focus:bg-white
+              text-sm
+              md:text-base
+              w-full
+            "
+            id="note"
+            name="note"
+            [(ngModel)]="gen_info.note"
+          ></textarea>
+        </div>
+      </div>
+      <div class="flex items-center justify-center w-full">
+        <button
+          type="submit"
+          [disabled]="disableForm(adminInformationForm)"
+          class="
+            group
+            relative
+            disabled:opacity-50
+            flex
+            justify-center
+            py-2
+            px-4
+            border border-transparent
+            text-sm
+            font-medium
+            rounded-md
+            text-white
+            bg-green-600
+            hover:bg-green-700
+            focus:outline-none
+            focus:ring-2
+            focus:ring-offset-2
+            focus:ring-green-500
+          "
+        >
+          Save
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

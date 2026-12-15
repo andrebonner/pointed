@@ -1,0 +1,116 @@
+<div
+  class="fixed z-20 inset-0 overflow-y-auto flex flex-col items-center justify-center app-alert-dialog"
+  [ngClass]="{ hidden: !show_alert_dialog }"
+>
+  <div class="w-11/12 sm:w-5/6 lg:w-1/2 max-w-xs mt-5 mx-auto">
+    <div
+      class="relative bg-white rounded-lg py-8 shadow-lg flex flex-col items-center justify-center"
+    >
+      <a (click)="close()" class="w-8 ml-auto mt-2 absolute right-0 top-0">
+        <svg
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          ></path>
+        </svg>
+      </a>
+      <div
+        *ngIf="type == 'success'"
+        class="w-16 h-16 bg-green-400 rounded-full flex justify-center items-center"
+      >
+        <!-- Heroicon name: outline/success -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+      </div>
+      <div
+        *ngIf="type == 'info'"
+        class="w-16 h-16 bg-blue-400 rounded-full flex justify-center items-center"
+      >
+        <!-- Heroicon name: outline/information -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+      </div>
+      <div
+        *ngIf="type == 'danger'"
+        class="w-16 h-16 bg-red-400 rounded-full flex justify-center items-center"
+      >
+        <!-- Heroicon name: outline/exclamation -->
+        <svg
+          class="h-6 w-6 text-red-600"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+          />
+        </svg>
+      </div>
+
+      <p
+        class="font-bold mt-5"
+        [ngClass]="{
+          'text-green-400': type == 'success',
+          'text-blue-400': type == 'info',
+          'text-red-400': type == 'danger'
+        }"
+      >
+        {{ title }}
+      </p>
+      <p class="text-xs text-center text-gray-600 mt-1">
+        {{ text }}
+      </p>
+      <button
+        (click)="ok_button_func()"
+        class="text-white font-bold py-2 px-4 rounded mt-6"
+        [ngClass]="{
+          'bg-green-500 hover:bg-green-700': type == 'success',
+          'bg-blue-500 hover:bg-blue-700': type == 'info',
+          'bg-red-500 hover:bg-red-700': type == 'danger'
+        }"
+        style="
+          background-image: linear-gradient(to right, #4facfe 0%, #4ad5ff 100%);
+        "
+      >
+        {{ ok_button }}
+      </button>
+    </div>
+  </div>
+</div>

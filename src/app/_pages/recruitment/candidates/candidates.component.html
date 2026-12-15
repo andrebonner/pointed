@@ -1,0 +1,76 @@
+<!-- This example requires Tailwind CSS v2.0+ -->
+
+<div class="px-4 py-6 sm:px-0 bg-white border-gray-400 shadow h-full">
+  <div class="flex justify-between align-middle">
+    <h2 class="text-3xl font-semibold leading-tight text-gray-900 pl-6">
+      Manage Candidates
+    </h2>
+    <div class="px-3 block">
+      <div class="ml-auto mr-0 my-2 py-3 border-gray-400">
+        <select class="mx-1 rounded-md border-gray-400 focus:bg-white">
+          <option disabled selected>Job Title</option>
+          <option>First Name</option>
+        </select>
+        <input
+          type="text"
+          class="mx-1 rounded-md bg-gray-300 border-gray-400 focus:bg-white"
+          placeholder="Search Candidates"
+        />
+      </div>
+    </div>
+    <div class="px-3">
+      <a routerLink="/recruitment/candidates/add" class="btn-action"
+        >Add Candidate</a
+      >
+    </div>
+  </div>
+
+  <div class="mt-6 block border-t-2 pt-4">
+    <table class="w-full overflow-hidden">
+      <tr>
+        <th class="p-4">&nbsp;</th>
+        <th class="text-left">Vacancy</th>
+
+        <th class="text-left">Candidate</th>
+        <th class="text-left">Hiring Manager</th>
+        <th class="text-left">Date of Application</th>
+        <th class="text-left">Status</th>
+
+        <th class="text-left">Resume</th>
+      </tr>
+      <tr
+        [ngClass]="{ 'bg-gray-100': 0 === index % 2 }"
+        *ngFor="let candidate of candidates; let index = index"
+      >
+        <td class="p-4">&nbsp;</td>
+        <td>{{ candidate?.candidate_vacancy?.vacancy.name }}</td>
+        <td>
+          <a
+            [routerLink]="'/recruitment/candidates/edit/' + candidate?.id"
+            class="text-gray-600 hover:text-gray-700 hover:text-underline"
+            >{{ candidate.full_name }}</a
+          >
+        </td>
+        <td>
+          {{
+            candidate?.candidate_vacancy?.vacancy?.hiring_manager?.emp_full_name
+          }}
+        </td>
+        <td>{{ candidate.date_of_application | date: "yyyy-MM-dd" }}</td>
+        <td>{{ candidate.status_name }}</td>
+        <td>
+          <a
+            class="text-blue-400 hover:underline hover:text-blue-300"
+            target="_blank"
+            [href]="candidate?.candidate_attachment?.file_url"
+            >{{ candidate?.candidate_attachment?.file_name }}</a
+          >
+        </td>
+      </tr>
+    </table>
+    <app-pagination
+      [data]="records"
+      (pageChange)="getRecords($event)"
+    ></app-pagination>
+  </div>
+</div>
